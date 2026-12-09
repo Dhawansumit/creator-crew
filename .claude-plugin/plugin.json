@@ -1,0 +1,23 @@
+{
+  "name": "creator-crew",
+  "description": "The Creator Crew hub: one idea turned into native posts for Instagram, LinkedIn and YouTube at once, one weekly plan across all of them exported to your calendar, and one cross-platform report. Includes the shared crew toolkit.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Creator Crew",
+    "url": "https://github.com/Dhawansumit"
+  },
+  "homepage": "https://github.com/Dhawansumit/creator-crew",
+  "repository": "https://github.com/Dhawansumit/creator-crew",
+  "license": "MIT",
+  "keywords": [
+    "cross-posting",
+    "content-calendar",
+    "claude",
+    "claude-skills",
+    "creator",
+    "content",
+    "social-media",
+    "humanizer",
+    "multilingual"
+  ]
+}

@@ -1,0 +1,7 @@
+HOOKS  Instagram Reel / short video   ranked
+->  73.6 OK      [Quiet Truth] Nobody warns you that your first 20 videos are practice.
+       weakest: STAKES
+    65.1 OK      [Clock Shrink] Editing one video took me 6 hours. Now it's 40 minutes.
+       weakest: FRONT
+    20.0 REWRITE [unclassified] Hey guys, today I want to talk about productivity tips.
+       weakest: FRONT

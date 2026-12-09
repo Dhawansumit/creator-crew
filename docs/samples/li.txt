@@ -1,0 +1,17 @@
+PREVIEW  LinkedIn post - what people see before they tap
+  +----------------------------------------------------------------+
+  | Most people think LinkedIn growth is about posting more. I     |
+  | tested it for 60 days.                                         |
+  |                                                                |
+  | Posting daily got me 1,900 impressions a post. Posting ...     |
+  | more                                                           |
+  +----------------------------------------------------------------+
+  (mobile cut shown at 140; desktop shows about 210)
+  [  ok] opening            starts with the point
+  [  ok] first word         no tag or mention at the very start
+  [  ok] first line fits    81 chars of 140 visible
+  [  ok] length             290 / 3000 chars
+  [  ok] hashtags           0 (aim for 3 or fewer, specific ones)
+  [  ok] call to action     found near the end
+  [  ok] links              none in the body
+  [  ok] white space        short paragraphs

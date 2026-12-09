@@ -1,0 +1,48 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "creator-crew",
+  "description": "Creator Crew: AI content team for Instagram, LinkedIn and YouTube",
+  "owner": {
+    "name": "Creator Crew",
+    "url": "https://github.com/Dhawansumit"
+  },
+  "plugins": [
+    {
+      "name": "creator-crew",
+      "description": "The Creator Crew hub: one idea turned into native posts for Instagram, LinkedIn and YouTube at once, one weekly plan across all of them exported to your calendar, and one cross-platform report. Includes the shared crew toolkit.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/Dhawansumit/creator-crew"
+    },
+    {
+      "name": "creator-crew-instagram",
+      "description": "Twelve Claude skills plus the shared crew toolkit that run an Instagram account: scored Reel hooks and timed scripts, captions checked against the feed preview, carousels rendered to PNG, stories, a weekly plan exported to your calendar, profile scoring, comments, replies, DMs, repurposing, trend ranking and analytics reviews.",
+      "source": {
+        "source": "github",
+        "repo": "Dhawansumit/creator-crew-instagram"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/Dhawansumit/creator-crew-instagram"
+    },
+    {
+      "name": "creator-crew-linkedin",
+      "description": "Eleven Claude skills plus the shared crew toolkit that run a LinkedIn presence: posts with scored openings checked against the see-more cut, document carousels rendered to PDF, inbox triage, trend ranking, a weekly plan exported to your calendar, profile scoring, comments, replies, DMs, repurposing and analytics reviews.",
+      "source": {
+        "source": "github",
+        "repo": "Dhawansumit/creator-crew-linkedin"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/Dhawansumit/creator-crew-linkedin"
+    },
+    {
+      "name": "creator-crew-youtube",
+      "description": "Eleven Claude skills plus the shared crew toolkit that run a YouTube channel: scripts with scored hooks and timing, title and thumbnail pairing checks, SEO descriptions, validated chapters, Shorts found inside long videos, edit lists, retention analysis, trend ranking, a weekly plan exported to your calendar, comment replies and channel reviews.",
+      "source": {
+        "source": "github",
+        "repo": "Dhawansumit/creator-crew-youtube"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/Dhawansumit/creator-crew-youtube"
+    }
+  ]
+}
