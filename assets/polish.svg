@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="Before and after: an AI-sounding draft scores 5, a human draft scores 82">
+<style>
+
+  svg { --bg:#ffffff; --panel:#f6f7fb; --ink:#171923; --muted:#5f6577; --line:#dfe2ea; --soft:#eef0f6; }
+  @media (prefers-color-scheme: dark) {
+    svg { --bg:#0d1117; --panel:#161b22; --ink:#e6edf3; --muted:#9aa3b2; --line:#30363d; --soft:#1c222b; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+.card{fill:var(--panel);stroke:var(--line);stroke-width:1.2} .h{fill:var(--ink);font-size:18px;font-weight:800}.tx{fill:var(--ink);font-size:15px} .m{fill:var(--muted);font-size:13px}.bad{fill:#e5484d;font-weight:700;text-decoration:line-through;animation:bad 9s ease-in-out infinite}@keyframes bad{0%,12%{fill:var(--ink)}25%,95%{fill:#e5484d}}
+</style><defs>
+<linearGradient id="pg" x1="0" y1="0" x2="100%" y2="100%"><stop offset="0.00" stop-color="#6d4aff"/><stop offset="0.50" stop-color="#dd2a7b"/><stop offset="1.00" stop-color="#0a66c2"/></linearGradient>
+</defs>
+<rect class="card" x="18" y="18" width="594" height="344" rx="20"/>
+<rect x="18" y="18" width="594" height="6" rx="3" fill="#ef4444"/>
+<text class="h" x="44" y="64">BEFORE: sounds like AI</text>
+<text class="tx" x="44" y="100" style="white-space:pre"><tspan class="bad">In today's fast-paced world</tspan>, <tspan class="bad">leveraging</tspan> the right tools is</text>
+<text class="tx" x="44" y="125" style="white-space:pre"><tspan class="bad">crucial</tspan> <tspan class="bad">—</tspan> it’s truly a <tspan class="bad">game-changer</tspan> for creators. <tspan class="bad">Furthermore</tspan>,</text>
+<text class="tx" x="44" y="150" style="white-space:pre">a <tspan class="bad">robust</tspan> workflow <tspan class="bad">empowers</tspan> you to <tspan class="bad">elevate</tspan> your content and</text>
+<text class="tx" x="44" y="175" style="white-space:pre"><tspan class="bad">unlock the power</tspan> of consistency. <tspan class="bad">Moreover</tspan>, it is important to</text>
+<text class="tx" x="44" y="200" style="white-space:pre">note that <tspan class="bad">seamless</tspan> editing plays a <tspan class="bad">pivotal</tspan> role in your growth</text>
+<text class="tx" x="44" y="225" style="white-space:pre">journey.</text>
+<text class="m" x="44" y="290">human score</text>
+<rect x="44" y="302" width="400" height="16" rx="8" fill="var(--soft)"/>
+<rect x="44" y="302" width="6" height="16" rx="8" fill="#ef4444"><animate attributeName="width" dur="9s" repeatCount="indefinite" values="6;6;20;20;6" keyTimes="0;0.10;0.30;0.95;1"/></rect>
+<text x="464" y="317" font-size="30" font-weight="850" fill="#ef4444">5</text><text x="518" y="317" font-size="15" font-weight="800" fill="#ef4444">FIX</text>
+<rect class="card" x="668" y="18" width="594" height="344" rx="20"/>
+<rect x="668" y="18" width="594" height="6" rx="3" fill="#22c55e"/>
+<text class="h" x="694" y="64">AFTER: sounds like you</text>
+<text class="tx" x="694" y="100">I used to edit for 6 hours a video. Six. Now it takes me 40</text>
+<text class="tx" x="694" y="125">minutes, and the videos are better. One change did it: I</text>
+<text class="tx" x="694" y="150">stopped scrubbing the timeline and started deleting pauses</text>
+<text class="tx" x="694" y="175">straight from the transcript. If you edit your own videos, you</text>
+<text class="tx" x="694" y="200">can copy this today. Want the checklist I use?</text>
+<text class="m" x="694" y="290">human score</text>
+<rect x="694" y="302" width="400" height="16" rx="8" fill="var(--soft)"/>
+<rect x="694" y="302" width="6" height="16" rx="8" fill="#22c55e"><animate attributeName="width" dur="9s" repeatCount="indefinite" values="6;6;330;330;6" keyTimes="0;0.40;0.60;0.95;1"/></rect>
+<text x="1114" y="317" font-size="30" font-weight="850" fill="#22c55e">82</text><text x="1168" y="317" font-size="15" font-weight="800" fill="#22c55e">PASS</text>
+<circle cx="640" cy="190" r="26" fill="url(#pg)"/><path d="M630,190 h18 m-7,-7 l7,7 l-7,7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

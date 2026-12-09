@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" role="img" aria-label="Creator Crew at work: scoring hooks and checking a draft">
+<style>
+
+  svg { --bg:#ffffff; --panel:#f6f7fb; --ink:#171923; --muted:#5f6577; --line:#dfe2ea; --soft:#eef0f6; }
+  @media (prefers-color-scheme: dark) {
+    svg { --bg:#0d1117; --panel:#161b22; --ink:#e6edf3; --muted:#9aa3b2; --line:#30363d; --soft:#1c222b; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+.caret{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}</style>
+<defs>
+<linearGradient id="dg" x1="0" y1="0" x2="100%" y2="100%"><stop offset="0.00" stop-color="#6d4aff"/><stop offset="0.50" stop-color="#dd2a7b"/><stop offset="1.00" stop-color="#0a66c2"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="1278" height="478" rx="18" fill="#0d1017" stroke="#2a2f3a"/>
+<rect x="1" y="1" width="1278" height="44" rx="18" fill="#161a23"/><rect x="1" y="30" width="1278" height="15" fill="#161a23"/>
+<circle cx="28" cy="23" r="7" fill="#ff5f57"/><circle cx="50" cy="23" r="7" fill="#febc2e"/><circle cx="72" cy="23" r="7" fill="#28c840"/>
+<text x="640.0" y="28" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#8b93a1" text-anchor="middle">Claude  —  Creator Crew</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" style="white-space:pre">
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.0187;0.0437;0.97;1"/><text x="36" y="90" fill="url(#dg)" font-weight="800">you</text><text x="86" y="90" fill="#ffffff">post this everywhere: recording in one take saves me hours</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.0813;0.1063;0.97;1"/><text x="36" y="130" fill="#7d8597">crew</text><text x="86" y="130" fill="#9aa3b2">reading your profile: language, voice, speaking pace...</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.1437;0.1687;0.97;1"/><text x="86" y="164" fill="#ffffff" font-weight="700">ONE IDEA, A HOOK PER PLATFORM</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.1875;0.2125;0.97;1"/><text x="86" y="214" fill="#22c55e" font-weight="800"> 82.3</text><rect x="150" y="202" width="160" height="12" rx="6" fill="#232836"/><rect x="150" y="202" width="0" height="12" rx="6" fill="#22c55e"><animate attributeName="width" dur="16s" repeatCount="indefinite" values="0;0;131;131;0" keyTimes="0;0.1875;0.2375;0.97;1"/></rect><text x="324" y="214" fill="#22c55e" font-weight="700">STRONG  </text><text x="420" y="214" fill="#7d8597">[Instagram]</text><text x="420" y="233" fill="#d7dbe4" font-size="13.5">Stop scrubbing your timeline. It's costing you 5 hours a video.</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.2437;0.2687;0.97;1"/><text x="86" y="258" fill="#22c55e" font-weight="800"> 88.4</text><rect x="150" y="246" width="160" height="12" rx="6" fill="#232836"/><rect x="150" y="246" width="0" height="12" rx="6" fill="#22c55e"><animate attributeName="width" dur="16s" repeatCount="indefinite" values="0;0;141;141;0" keyTimes="0;0.2437;0.2938;0.97;1"/></rect><text x="324" y="258" fill="#22c55e" font-weight="700">STRONG  </text><text x="420" y="258" fill="#7d8597">[LinkedIn]</text><text x="420" y="277" fill="#d7dbe4" font-size="13.5">Nobody warns you that 1 take can save you 5 hours a week.</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.3000;0.3250;0.97;1"/><text x="86" y="302" fill="#22c55e" font-weight="800"> 78.8</text><rect x="150" y="290" width="160" height="12" rx="6" fill="#232836"/><rect x="150" y="290" width="0" height="12" rx="6" fill="#22c55e"><animate attributeName="width" dur="16s" repeatCount="indefinite" values="0;0;126;126;0" keyTimes="0;0.3000;0.3500;0.97;1"/></rect><text x="324" y="302" fill="#22c55e" font-weight="700">STRONG  </text><text x="420" y="302" fill="#7d8597">[YouTube]</text><text x="420" y="321" fill="#d7dbe4" font-size="13.5">Here is the mistake that cost me two thousand subscribers.</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.3937;0.4188;0.97;1"/><text x="86" y="366" fill="#9aa3b2">same core facts, a different hook and format per platform</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.4375;0.4625;0.97;1"/><text x="86" y="396" fill="#9aa3b2">calendar  3 posts added to plan.ics, staggered by day</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.4812;0.5062;0.97;1"/><text x="86" y="426" fill="#9aa3b2">human     82 PASS   (AI filler removed, emoji and scripts kept)</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.5562;0.5812;0.97;1"/><rect x="80" y="446" width="481.20000000000005" height="38" rx="10" fill="url(#dg)"/><text x="96" y="471" fill="#ffffff" font-weight="800">EVERYWHERE READY. Ship all three, or change one?</text><rect class="caret" x="571.2" y="452" width="9" height="20" fill="#ffffff"/></g>
+</g></svg>

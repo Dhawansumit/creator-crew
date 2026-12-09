@@ -1,112 +1,133 @@
-<div align="center">
+<p align="center">
+  <img src="assets/hero.svg" width="100%" alt="Creator Crew: your AI content team for Instagram, LinkedIn and YouTube">
+</p>
 
-# Creator Crew
+<p align="center">
+  <a href="#-get-started-in-60-seconds"><img src="https://img.shields.io/badge/Install-in%2060%20seconds-6d4aff?style=for-the-badge" alt="Install in 60 seconds"></a>
+  <a href="#-see-it-work"><img src="https://img.shields.io/badge/See%20it-work-1f2330?style=for-the-badge" alt="See it work"></a>
+  <a href="#-meet-your-crew"><img src="https://img.shields.io/badge/Meet%20the-crew-1f2330?style=for-the-badge" alt="Meet the crew"></a>
+</p>
 
-**Your AI content team for Instagram, LinkedIn and YouTube, running inside Claude.**
+<p align="center">
+  <img src="https://img.shields.io/badge/license-MIT-6d4aff" alt="MIT">
+  <img src="https://img.shields.io/badge/Claude-skills-0f9d8a" alt="Claude skills">
+  <img src="https://img.shields.io/badge/API%20keys-none-2f6fe4" alt="No API keys">
+  <img src="https://img.shields.io/badge/language-any-6d4aff" alt="Any language">
+  <img src="https://img.shields.io/badge/tests-passing-22c55e" alt="Tests passing">
+</p>
 
-One idea in. The crew plans it, writes it natively for each platform, checks every draft with real tools,
-and learns from your own numbers. In your voice, in any language. You approve everything. You post.
+<p align="center"><b>One idea in. Native posts for Instagram, LinkedIn and YouTube out.<br>
+Planned, written and checked by real tools, in your voice and your language. You approve, you post.</b></p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-6d4aff)
-![Claude skills](https://img.shields.io/badge/Claude-skills-0f9d8a)
-![No API keys](https://img.shields.io/badge/API%20keys-none-2f6fe4)
-![Any language](https://img.shields.io/badge/language-any-d93b62)
+<br>
 
-<img src="assets/crew-flow.svg" alt="How the Creator Crew agents work together across platforms" width="100%">
+## ✨ See it work
 
-</div>
+<p align="center"><img src="assets/demo.svg" width="100%" alt="One idea turned into a hook for every platform"></p>
 
-## Pick your crew
+<p align="center"><sub>Every score above is calculated by the toolkit that ships in this repo.</sub></p>
 
-| Repo | For | Skills |
-|---|---|---|
-| [creator-crew-instagram](https://github.com/Dhawansumit/creator-crew-instagram) | Reels, captions, carousels, Stories, DMs | 12 |
-| [creator-crew-linkedin](https://github.com/Dhawansumit/creator-crew-linkedin) | Posts, document carousels, inbox, comments | 11 |
-| [creator-crew-youtube](https://github.com/Dhawansumit/creator-crew-youtube) | Scripts, titles, chapters, Shorts, retention | 11 |
-| **creator-crew** (this repo) | Everything above, plus the cross-platform skills below | 3 + all |
+## 🚀 Get started in 60 seconds
 
-Only use one platform? Install just that one. They all share one profile, so adding another later takes no setup.
-
-## Install everything (Claude Code)
+<p align="center"><img src="assets/steps.svg" width="100%" alt="Install, set up once, ask, you post"></p>
 
 ```
 /plugin marketplace add Dhawansumit/creator-crew
 ```
 
-Then install what you want:
-
 ```
 /plugin install creator-crew@creator-crew
-/plugin install creator-crew-instagram@creator-crew
-/plugin install creator-crew-linkedin@creator-crew
-/plugin install creator-crew-youtube@creator-crew
 ```
 
-Updates arrive automatically when the crew improves. Prefer not to type commands? Paste
-`https://github.com/Dhawansumit/creator-crew` into Claude Code and say *"install Creator Crew"*.
+Then add the platforms you use:
 
-Then type `/crew` once to set up your profile (two short rounds of questions and 2 or 3 of your own posts).
+<table><tr><td width="33%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-instagram"><img src="https://img.shields.io/badge/Instagram-12%20skills-dd2a7b?style=for-the-badge" alt="Instagram"></a><br><br>Reels, captions, carousels, Stories, DMs<br><br><code>/plugin install creator-crew-instagram@creator-crew</code></td><td width="33%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-linkedin"><img src="https://img.shields.io/badge/LinkedIn-11%20skills-0a66c2?style=for-the-badge" alt="LinkedIn"></a><br><br>Posts, PDF carousels, inbox, comments<br><br><code>/plugin install creator-crew-linkedin@creator-crew</code></td><td width="33%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-youtube"><img src="https://img.shields.io/badge/YouTube-11%20skills-ff0033?style=for-the-badge" alt="YouTube"></a><br><br>Scripts, titles, chapters, Shorts, retention<br><br><code>/plugin install creator-crew-youtube@creator-crew</code></td></tr></table>
 
-## The cross-platform skills (only in this repo)
+Type **`/crew`** once to set up your profile. Every platform reads the same profile, so adding another one later takes no setup.
+
+**Then just ask:**
+
+> *"post this everywhere: recording in one take saves me hours"*
+>
+> *"plan my week across all three, I have 6 hours"*
+>
+> *"how did my content do this month?"*
+
+## 🧑‍🤝‍🧑 Meet your crew
+
+<p align="center"><img src="assets/crew.svg" width="100%" alt="The cross-platform skills and the three platform packs"></p>
 
 | Skill | What it does |
 |---|---|
-| `/crew-everywhere` | One idea into a Reel, a LinkedIn post and a YouTube Short at once. Same core facts, a scored hook per platform, each checked against that platform's rules. Not one text pasted three times. |
-| `/crew-week` | One week across all your platforms, built around a single anchor piece, sized to the hours you actually have, exported as a calendar file with reminders. |
-| `/crew-report` | One honest report from all your analytics exports: which posts beat *your own* median, which hook formulas did it, and three changes for next week. |
-| `/crew` | Home base: your shared profile, the polish pass, and which skill to use next. |
+| `/crew-everywhere` | One idea into a Reel, a LinkedIn post and a YouTube Short at once, each with its own scored hook. |
+| `/crew-week` | One week across all your platforms, built around a single anchor piece, exported to your calendar. |
+| `/crew-report` | All your analytics in one view: which posts beat your own median, and the 3 changes to make next. |
+| `/crew` | Your profile, the polish pass, and which skill to use next. |
 
-## What is under the hood
+## 🗣️ Sounds like you, not like AI
 
-Every repo ships `crew.py`, one toolkit on plain Python 3.8+ with no installs, no network and no API keys:
+<p align="center"><img src="assets/polish.svg" width="100%" alt="Before and after: AI-sounding draft versus a human draft"></p>
 
-| Command | Does |
-|---|---|
-| `profile` | the shared creator profile every skill reads |
-| `polish` | strips AI filler and hidden characters, keeps emoji and non-Latin scripts intact |
-| `check` | scores how human a draft reads, and compares before vs after |
-| `hook` | scores opening lines per platform (Reel, Short, long-form, LinkedIn, caption) |
-| `timing` | beat sheet for a spoken script at your speaking pace |
-| `preview` | what a caption, post or description shows before "more" |
-| `title` | YouTube title and thumbnail pairing check |
-| `slides` | carousel copy into PNG slides (Instagram) and a PDF (LinkedIn) |
-| `trends` | ranks collected posts against each account's usual numbers |
-| `stats` | reads an analytics export, auto-detects the columns, finds your outliers |
-| `report` | one view across every platform |
-| `calendar` | turns a plan into an `.ics` calendar file with reminders |
-| `log` | records what you approved, on every platform |
-| `cuts` | edit list from a transcript: dead air, filler, retakes |
-| `chapters` | chapter markers built from a transcript, checked so YouTube accepts them |
-| `shorts` | finds the Shorts hiding inside a long video's transcript |
-| `retention` | reads a retention export: opening drop, sharp drops, steady fade |
+## 🔁 How the crew works together
 
-Run `python3 skills/crew/bin/crew.py -h` to see every option.
+<p align="center"><img src="assets/crew-flow.svg" width="100%" alt="How the agents hand work to each other across platforms"></p>
 
-## Principles
+## 💡 Why creators pick Creator Crew
 
-- **You post, not the AI.** No passwords, no auto-posting, nothing published without your yes.
-- **Honest numbers only.** No invented results, followers or testimonials. Missing proof shows up as `{{your number}}`.
-- **Your data stays on your machine** in `~/.claude/creator/`.
-- **Any language, any timezone.** Nothing is hard-coded to one country.
+<table>
+<tr><td width="33%" valign="top"><h3>🧠 One idea, every platform</h3>Native formats with a scored hook each. Never one text pasted three times.</td><td width="33%" valign="top"><h3>📅 One week, one calendar</h3>Sized to your hours, exported with reminders.</td><td width="33%" valign="top"><h3>📈 One honest report</h3>Every platform judged against your own median.</td></tr>
+<tr><td width="33%" valign="top"><h3>🗣️ Sounds like you</h3>Filler cut, hidden characters fixed, emoji and scripts kept.</td><td width="33%" valign="top"><h3>🌍 Any language, any timezone</h3>Nothing is hard-coded to one country.</td><td width="33%" valign="top"><h3>🔒 Your data stays local</h3>No logins, no API keys, nothing uploaded.</td></tr>
+</table>
 
-## For maintainers
+## ❓ FAQ
 
-The shared toolkit lives here in `skills/crew/` and is copied into the platform repos:
+<details>
+<summary><b>Does it post for me?</b></summary>
+
+No. It never asks for your passwords and never posts. It drafts, checks and plans. You stay in control.
+</details>
+
+<details>
+<summary><b>Do I need to know how to code?</b></summary>
+
+No. Claude runs everything. You just talk to it in plain words.
+</details>
+
+<details>
+<summary><b>Does it work in my language?</b></summary>
+
+Yes. Set your language once in your profile, or ask for a different one on any request.
+Checks that only make sense in English are skipped automatically, and the report says so.
+</details>
+
+<details>
+<summary><b>Windows? Mac? Linux?</b></summary>
+
+All of them. Anywhere Claude Code and Python 3.8+ run. No installs, no API keys.
+</details>
+
+<details>
+<summary><b>Can I change the word lists or hook formulas?</b></summary>
+
+Yes. They are plain JSON files in `skills/crew/data/`. You can also add your own words in
+`~/.claude/creator/lexicon-<language>.json` without touching the repo.
+</details>
+
+## 🛠️ For maintainers
 
 ```bash
 python3 -m unittest discover tests     # run the test suite
-python3 scripts/sync.py                # copy skills/crew + tests into the platform repos
-python3 scripts/sync.py --check        # fail if any repo has drifted
-python3 scripts/make_diagrams.py       # rebuild the animated README diagrams
-python3 scripts/make_readmes.py        # rebuild the platform READMEs
+python3 scripts/sync.py                # copy the shared toolkit into the platform repos
+python3 scripts/make_visuals.py        # rebuild the animated README visuals
+python3 scripts/make_diagrams.py       # rebuild the flow diagrams
+python3 scripts/make_readmes.py        # rebuild all four READMEs
+python3 scripts/package.py             # zip each skill for the Claude app
 ```
 
-The four repos are expected to sit side by side in one folder.
-
-## Tutorials
+## 📺 Tutorials
 
 Video walkthroughs are coming soon and will be linked here.
 
-## License
+<br>
 
-MIT. See [LICENSE](LICENSE).
+<p align="center"><sub>MIT licensed. See <a href="LICENSE">LICENSE</a>.</sub></p>
