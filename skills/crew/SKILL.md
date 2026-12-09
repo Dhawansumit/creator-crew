@@ -19,6 +19,8 @@ The home base for the whole Creator Crew. Three jobs:
 3. **Guide**: point the user to the right skill for what they want to do.
 
 All tools live in `bin/crew.py` next to this file. It needs only Python 3.8+.
+On Windows, `python3` may not exist: use `py` (or `python`) in its place in
+every command from any crew skill.
 Other crew skills call it as `../crew/bin/crew.py` relative to their own
 folder. Run `python3 bin/crew.py -h` to list every command.
 
@@ -126,8 +128,10 @@ from what is actually there, matching by what each skill's name ends with:
 
 | They want to | Look for a skill ending in |
 |---|---|
+| pick what to post about | `-niche` |
 | plan the week | `-plan` or `-week` |
 | write something new | `-reel`, `-post`, `-script`, `-carousel`, `-everywhere` |
+| make the actual video file | `crew-video` (Creator Crew Video, a separate free install) |
 | see what is working in their niche | `-trends` |
 | learn from their own numbers | `-review` or `-report` |
 | answer people | `-replies`, `-comment`, `-dm`, `-inbox` |

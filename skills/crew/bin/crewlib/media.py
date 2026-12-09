@@ -68,16 +68,13 @@ def _norm(s):
     return " ".join(common.words(s.lower()))
 
 
-def cmd_cuts(args):
-    cues = load_transcript(args.file)
-    if not cues:
-        print("No cues found. Give an .srt, .vtt or Whisper .json transcript.")
-        return 1
+def find_cuts(cues, floor=0.7):
+    """Return (start, end, kind, note) for dead air, filler-only cues and first takes of retakes."""
     cuts = []
     for i, (s, e, t) in enumerate(cues):
         if i:
             gap = s - cues[i - 1][1]
-            if gap > args.floor:
+            if gap > floor:
                 keep = 0.25
                 cuts.append((cues[i - 1][1] + keep / 2, s - keep / 2, "DEAD AIR", f"{gap:.1f}s pause"))
         if FILLER_ONLY_RE.match(t):
@@ -86,8 +83,16 @@ def cmd_cuts(args):
             a, b = _norm(t).split()[:4], _norm(cues[i + 1][2]).split()[:4]
             if len(a) >= 3 and a == b:
                 cuts.append((s, e, "RETAKE", f"first take of '{' '.join(a)}...'"))
+    return sorted(cuts)
+
+
+def cmd_cuts(args):
+    cues = load_transcript(args.file)
+    if not cues:
+        print("No cues found. Give an .srt, .vtt or Whisper .json transcript.")
+        return 1
+    cuts = find_cuts(cues, args.floor)
     filler_words = sum(len(FILLER_WORD_RE.findall(t)) for _, _, t in cues)
-    cuts.sort()
     saved = sum(max(0, b - a) for a, b, _, _ in cuts)
     runtime = cues[-1][1]
     if args.json:

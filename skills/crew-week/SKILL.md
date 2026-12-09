@@ -15,7 +15,8 @@ description: >-
 one main piece feeds the rest, plus a `.ics` file with reminders so the plan
 lands in their real calendar.
 
-Toolkit: `python3 ../crew/bin/crew.py <command>`.
+Toolkit: `python3 ../crew/bin/crew.py <command>` (the `crew` folder sits next to
+this one; on Windows, use `py` instead of `python3` if `python3` is not found).
 
 ## 1. Load the creator and what they know
 

@@ -15,6 +15,7 @@ README <img>. Panels that sit on the page follow GitHub's light/dark theme;
 the banner and the terminal are always dark. Motion stops for people who
 prefer reduced motion.
 """
+import json
 import os
 import sys
 
@@ -50,8 +51,8 @@ PACKS = {
     "creator-crew-instagram": {
         "name": "Instagram", "grad": ("#f58529", "#dd2a7b", "#8134af"), "accent": "#dd2a7b", "icon": "camera",
         "tagline": "Your AI content team for Instagram.",
-        "sub": "Plans the week. Writes Reels you can film in one take. Checks every word. You just post.",
-        "stats": [("12", "skills"), ("17", "built-in tools"), ("0", "API keys")],
+        "sub": "Finds your niche. Writes Reels you can film in one take. Checks every word. You just post.",
+        "stats": [("13", "skills"), ("18", "built-in tools"), ("0", "API keys")],
         "mock": "reel",
         "ask": "write me a reel about how I cut my editing time",
         "hook_platform": "reel",
@@ -61,7 +62,8 @@ PACKS = {
         "after_hooks": ["script    timed beat by beat at your speaking pace: CLEAN", "screen    captions checked, none over 6 words"],
         "ready": "REEL READY. Film this, or change something?",
         "groups": [
-            ("PLAN", [("insta-plan", "your week + calendar"), ("insta-trends", "what wins in your niche")]),
+            ("PLAN", [("insta-niche", "find what to post about"), ("insta-plan", "your week + calendar"),
+                      ("insta-trends", "what wins in your niche")]),
             ("CREATE", [("insta-reel", "scored hooks, timed script"), ("insta-caption", "checked feed preview"),
                         ("insta-carousel", "slides to PNG"), ("insta-story", "a day of Stories"),
                         ("insta-repurpose", "1 video, 7 posts")]),
@@ -76,7 +78,7 @@ PACKS = {
         "name": "LinkedIn", "grad": ("#0a66c2", "#2f8cff", "#00a0dc"), "accent": "#0a66c2", "icon": "briefcase",
         "tagline": "Your AI content team for LinkedIn.",
         "sub": "Plans the week. Writes posts whose first line survives the cut. Checks every word. You just post.",
-        "stats": [("11", "skills"), ("17", "built-in tools"), ("0", "API keys")],
+        "stats": [("11", "skills"), ("18", "built-in tools"), ("0", "API keys")],
         "mock": "post",
         "ask": "write a post about what my first 10 clients taught me",
         "hook_platform": "linkedin",
@@ -99,8 +101,8 @@ PACKS = {
     "creator-crew-youtube": {
         "name": "YouTube", "grad": ("#ff0033", "#ff4e45", "#b5179e"), "accent": "#ff0033", "icon": "play",
         "tagline": "Your AI content team for YouTube.",
-        "sub": "Scripts, titles, chapters, Shorts and retention, all checked by real tools. You just upload.",
-        "stats": [("11", "skills"), ("17", "built-in tools"), ("0", "API keys")],
+        "sub": "Finds your niche, writes the script, pairs titles, builds chapters. All checked by real tools.",
+        "stats": [("12", "skills"), ("18", "built-in tools"), ("0", "API keys")],
         "mock": "video",
         "ask": "write the hook for my video on growing a channel",
         "hook_platform": "youtube",
@@ -111,7 +113,8 @@ PACKS = {
                         "chapters  4 found, valid for YouTube   shorts  3 hiding inside"],
         "ready": "SCRIPT READY. Record this, or change something?",
         "groups": [
-            ("PLAN", [("youtube-plan", "a week that fits"), ("youtube-trends", "outliers in your niche")]),
+            ("PLAN", [("youtube-niche", "find your channel idea"), ("youtube-plan", "a week that fits"),
+                      ("youtube-trends", "outliers in your niche")]),
             ("CREATE", [("youtube-script", "scored hooks, re-hooks"), ("youtube-package", "title + thumbnail"),
                         ("youtube-seo", "description that ranks"), ("youtube-chapters", "valid chapters"),
                         ("youtube-shorts", "Shorts inside videos")]),
@@ -121,11 +124,42 @@ PACKS = {
         "step3": "write my video script...",
         "step4": "record, upload",
     },
+    "creator-crew-video": {
+        "name": "Video", "title2": "Video", "grad": ("#7c3aed", "#ec4899", "#f59e0b"), "accent": "#ec4899", "icon": "play",
+        "tagline": "Any script in. A finished video out.",
+        "sub": "Natural voice, captions that pop as you speak, every format at once. Runs on your computer.",
+        "stats": [("54", "natural voices"), ("4", "formats"), ("0", "API keys")],
+        "mock": "formats",
+        "skip": ["polish"],
+        "demo_lines": [("you", "make the video", None),
+                       ("crew", "found your approved script: joke, 3 scenes", None),
+                       ("head", "VOICE  af_heart at 0.88 (your pick)   CAPTIONS  word pop", None),
+                       ("ok", "short    1080x1920   8.5s   -13.8 LUFS   joke-short.mp4", "#22c55e"),
+                       ("ok", "square   1080x1080   8.5s   -13.8 LUFS   joke-square.mp4", "#22c55e"),
+                       ("dim", "thumbnail + captions file written, loudness checked", None)],
+        "ready": "VIDEO READY. Upload this, or change something?",
+        "groups": [
+            ("SCRIPT FROM", [("crew skills", "approved script, picked up"), ("pasted text", "any script you have"),
+                             ("a quick idea", "joke, tip, story, quote"), ("your recording", "auto-edit it")]),
+            ("TEMPLATES", [("joke", "punchline pops"), ("tips", "numbered cards"), ("story", "captions low"),
+                           ("quote", "calm fade"), ("explainer", "section titles")]),
+            ("FORMATS", [("short", "1080x1920 Reels, Shorts"), ("wide", "1920x1080 YouTube"),
+                         ("square", "1080x1080 feed"), ("portrait", "1080x1350 feed")]),
+            ("VOICE + CAPTIONS", [("54 voices", "9 languages, free"), ("word pop", "lights up as spoken"),
+                                  ("phrase", "clean chunks"), ("pronunciation", "fix any word")]),
+        ],
+        "step3": "make the video",
+        "step4": "upload it",
+        "steps_override": [("1", "Install", "one command", "/plugin install ..."),
+                           ("2", "Pick a voice", "hear 3, choose 1", "video.py sample"),
+                           ("3", "Give a script", "any source", "make the video"),
+                           ("4", "Get the video", "every format", "upload it")],
+    },
     "creator-crew": {
         "name": "every platform", "grad": ("#6d4aff", "#dd2a7b", "#0a66c2"), "accent": "#6d4aff", "icon": "spark",
         "tagline": "Your AI content team for Instagram, LinkedIn and YouTube.",
         "sub": "One idea in. Native posts for every platform out, checked by real tools. You approve. You post.",
-        "stats": [("37", "skills"), ("3", "platforms"), ("0", "API keys")],
+        "stats": [("40", "skills"), ("3", "platforms"), ("0", "API keys")],
         "mock": "hub",
         "ask": "post this everywhere: recording in one take saves me hours",
         "hook_platform": None,
@@ -138,9 +172,10 @@ PACKS = {
         "groups": [
             ("ACROSS PLATFORMS", [("crew-everywhere", "1 idea, every platform"), ("crew-week", "one plan, one calendar"),
                                   ("crew-report", "all your numbers, one view"), ("crew", "your profile + polish")]),
-            ("INSTAGRAM", [("12 skills", "reels, captions, carousels"), ("", "stories, DMs, reviews")]),
+            ("INSTAGRAM", [("13 skills", "niche, reels, captions"), ("", "carousels, stories, DMs")]),
             ("LINKEDIN", [("11 skills", "posts, PDF carousels"), ("", "inbox, comments, reviews")]),
-            ("YOUTUBE", [("11 skills", "scripts, titles, chapters"), ("", "Shorts, retention, reviews")]),
+            ("YOUTUBE", [("12 skills", "niche, scripts, titles"), ("", "chapters, Shorts, retention")]),
+            ("VIDEO", [("1 skill", "any script into an MP4"), ("", "voice, captions, formats")]),
         ],
         "step3": "post this everywhere...",
         "step4": "approve, post",
@@ -216,7 +251,7 @@ def hero(spec):
          icon(spec["icon"], 80, 66, 18, "url(#hgt)"),
          '<text x="108" y="81" font-size="13" font-weight="700" fill="#e8e9f2" letter-spacing="1.6">CLAUDE SKILLS  ·  FREE  ·  ANY LANGUAGE</text>',
          '<text x="62" y="170" font-size="76" font-weight="850" fill="#ffffff" letter-spacing="-2">Creator Crew</text>',
-         f'<text x="66" y="222" font-size="40" font-weight="750" fill="url(#hgt)">for {esc(spec["name"])}</text>',
+         f'<text x="66" y="222" font-size="40" font-weight="750" fill="url(#hgt)">{esc(spec.get("title2", "for " + spec["name"]))}</text>',
          f'<text x="66" y="270" font-size="21" fill="#d9dbe6">{esc(spec["tagline"])}</text>']
     # wrap subline
     sub = spec["sub"]
@@ -333,12 +368,83 @@ def mock_hub(spec):
     return "\n".join(o)
 
 
-MOCKS = {"reel": mock_reel, "post": mock_post, "video": mock_video, "hub": mock_hub}
+def mock_formats(spec):
+    T = 9
+    o = []
+    frames = [(1000, 40, 200, 356, "short"), (770, 110, 210, 210, "square"), (790, 336, 400, 225 * 0 + 0, "")]
+    # vertical phone-shaped frame
+    o.append('<rect x="1004" y="36" width="210" height="370" rx="26" fill="#15161f" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>')
+    o.append('<rect x="1016" y="56" width="186" height="336" rx="18" fill="url(#hg)"/><rect x="1016" y="56" width="186" height="336" rx="18" fill="#0c0d14" opacity=".55"/>')
+    rows = [["They", "seem", "like"], ["nice", "people."]]
+    i = 0
+    for r, row in enumerate(rows):
+        spans = []
+        for w in row:
+            spans.append(f'<tspan fill="#ffffff">{w} <animate attributeName="fill" dur="{T}s" repeatCount="indefinite" '
+                         f'values="#ffffff;#ffffff;#ffd43b;#ffffff;#ffffff" keyTimes="0;{(0.6 + i * 0.6) / T:.3f};'
+                         f'{(0.7 + i * 0.6) / T:.3f};{(1.2 + i * 0.6) / T:.3f};1"/></tspan>')
+            i += 1
+        o.append(f'<text x="1109" y="{214 + r * 32}" font-size="22" font-weight="850" text-anchor="middle" '
+                 f'xml:space="preserve">{"".join(spans)}</text>')
+    o.append('<rect x="1016" y="384" width="186" height="8" fill="#ec4899"><animate attributeName="width" dur="9s" repeatCount="indefinite" values="0;186"/></rect>')
+    # square frame
+    o.append('<rect x="770" y="70" width="200" height="200" rx="16" fill="url(#hg)" opacity=".85"/>')
+    o.append('<text x="870" y="166" font-size="17" font-weight="850" fill="#fff" text-anchor="middle">So I had to talk</text>'
+             '<text x="870" y="190" font-size="17" font-weight="850" fill="#fff" text-anchor="middle">to my <tspan fill="#ffd43b">family.</tspan></text>')
+    o.append('<text x="770" y="60" font-size="12" font-weight="700" fill="#c9cbd8" letter-spacing="1.4">SQUARE</text>')
+    o.append('<text x="1004" y="428" font-size="12" font-weight="700" fill="#c9cbd8" letter-spacing="1.4">SHORT / REEL</text>')
+    # wide frame
+    o.append('<rect x="736" y="310" width="234" height="118" rx="12" fill="url(#hg)" opacity=".7"/>')
+    o.append('<text x="853" y="374" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">My Wi-Fi went down</text>')
+    o.append('<text x="736" y="300" font-size="12" font-weight="700" fill="#c9cbd8" letter-spacing="1.4">WIDE</text>')
+    return "\n".join(o)
+
+
+MOCKS = {"reel": mock_reel, "post": mock_post, "video": mock_video, "hub": mock_hub, "formats": mock_formats}
 
 
 # --------------------------------------------------------------------------- demo
 
+def demo_static(spec):
+    W, T = 1280, 14
+    lines = spec["demo_lines"]
+    H = 120 + len(lines) * 40 + 80
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Creator Crew Video at work">',
+         "<style>", THEME, ".caret{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}</style>",
+         "<defs>", gradient("dg", spec["grad"]), "</defs>",
+         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="#0d1017" stroke="#2a2f3a"/>',
+         f'<rect x="1" y="1" width="{W - 2}" height="44" rx="18" fill="#161a23"/><rect x="1" y="30" width="{W - 2}" height="15" fill="#161a23"/>',
+         '<circle cx="28" cy="23" r="7" fill="#ff5f57"/><circle cx="50" cy="23" r="7" fill="#febc2e"/><circle cx="72" cy="23" r="7" fill="#28c840"/>',
+         f'<text x="{W / 2}" y="28" font-family="{FONT}" font-size="13" fill="#8b93a1" text-anchor="middle">Claude  \u2014  Creator Crew Video</text>',
+         f'<g font-family="{MONO}" font-size="15" style="white-space:pre" xml:space="preserve">']
+    y = 50
+    for i, (kind, text, col) in enumerate(lines):
+        y += 40
+        t0 = 0.4 + i * 1.0
+        if kind == "you":
+            body = f'<text x="36" y="{y}" fill="url(#dg)" font-weight="800">you</text><text x="86" y="{y}" fill="#fff">{esc(text)}</text>'
+        elif kind == "crew":
+            body = f'<text x="36" y="{y}" fill="#7d8597">crew</text><text x="86" y="{y}" fill="#9aa3b2">{esc(text)}</text>'
+        elif kind == "head":
+            body = f'<text x="86" y="{y}" fill="#ffffff" font-weight="700">{esc(text)}</text>'
+        elif kind == "ok":
+            body = (f'<text x="86" y="{y}" fill="{col}" font-weight="800">[ ok ]</text>'
+                    f'<text x="160" y="{y}" fill="#d7dbe4">{esc(text)}</text>')
+        else:
+            body = f'<text x="86" y="{y}" fill="#9aa3b2">{esc(text)}</text>'
+        o.append(f'<g opacity="0">{fade_in(t0, 0.4, T)}{body}</g>')
+    y += 52
+    tr = 0.4 + len(lines) * 1.0 + 0.3
+    o.append(f'<g opacity="0">{fade_in(tr, 0.4, T)}<rect x="80" y="{y - 26}" width="{len(spec["ready"]) * 9.4 + 30}" height="38" rx="10" fill="url(#dg)"/>'
+             f'<text x="96" y="{y - 1}" fill="#ffffff" font-weight="800">{esc(spec["ready"])}</text>'
+             f'<rect class="caret" x="{len(spec["ready"]) * 9.4 + 120}" y="{y - 20}" width="9" height="20" fill="#ffffff"/></g>')
+    o.append("</g></svg>")
+    return "\n".join(o)
+
+
 def demo(spec):
+    if spec.get("demo_lines"):
+        return demo_static(spec)
     W = 1280
     T = 16
     rows = []
@@ -360,7 +466,7 @@ def demo(spec):
          f'<rect x="1" y="1" width="{W - 2}" height="44" rx="18" fill="#161a23"/><rect x="1" y="30" width="{W - 2}" height="15" fill="#161a23"/>',
          '<circle cx="28" cy="23" r="7" fill="#ff5f57"/><circle cx="50" cy="23" r="7" fill="#febc2e"/><circle cx="72" cy="23" r="7" fill="#28c840"/>',
          f'<text x="{W / 2}" y="28" font-family="{FONT}" font-size="13" fill="#8b93a1" text-anchor="middle">Claude  —  Creator Crew</text>',
-         f'<g font-family="{MONO}" font-size="15" style="white-space:pre">']
+         f'<g font-family="{MONO}" font-size="15" style="white-space:pre" xml:space="preserve">']
     y = 90
     o.append(f'<g opacity="0">{fade_in(0.3, 0.4, T)}<text x="36" y="{y}" fill="url(#dg)" font-weight="800">you</text>'
              f'<text x="86" y="{y}" fill="#ffffff">{esc(spec["ask"])}</text></g>')
@@ -407,10 +513,10 @@ def demo(spec):
 def steps(spec):
     W, H = 1280, 250
     T = 8
-    cards = [("1", "Install", "one command", "/plugin install ..."),
-             ("2", "Set up once", "5 quick questions", "/crew"),
-             ("3", "Just ask", "plain English works", spec["step3"]),
-             ("4", "You post", "nothing goes out alone", spec["step4"])]
+    cards = spec.get("steps_override") or [("1", "Install", "one command", "/plugin install ..."),
+                                           ("2", "Set up once", "5 quick questions", "/crew"),
+                                           ("3", "Just ask", "plain English works", spec["step3"]),
+                                           ("4", "You post", "nothing goes out alone", spec["step4"])]
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}" '
          'role="img" aria-label="Get started in four steps: install, set up once, ask, you post">',
          "<style>", THEME,
@@ -466,7 +572,8 @@ def crew(spec):
             o.append(f'<rect class="card" x="{x}" y="{y}" width="{colw}" height="70" rx="14"/>')
             o.append(f'<rect class="shine" style="animation-delay:{delay:.1f}s" x="{x}" y="{y}" width="4" height="70" rx="2" fill="url(#cg)"/>')
             if name:
-                o.append(f'<text class="n" x="{x + 18}" y="{y + 30}">{esc(("/" + name) if not name[0].isdigit() else name)}</text>')
+                label = name if (name[0].isdigit() or " " in name or spec.get("mock") == "formats") else "/" + name
+                o.append(f'<text class="n" x="{x + 18}" y="{y + 30}">{esc(label)}</text>')
                 o.append(f'<text class="d" x="{x + 18}" y="{y + 52}">{esc(desc)}</text>')
             else:
                 o.append(f'<text class="d" x="{x + 18}" y="{y + 41}">{esc(desc)}</text>')
@@ -547,6 +654,62 @@ def polish(spec):
     return "\n".join(o)
 
 
+VIDEO_BOARDS = {
+    "creator-crew-video": "# template: joke\nMy Wi-Fi went down for five minutes.\nSo I had to talk to my family.\n"
+                          "[pause 0.7]\n!They seem like nice people.\n",
+    "_old_instagram": "# template: tips\n# background: gradient\n3 apps that save me an hour a day\n"
+                              "1. A notes app that turns voice into text.\n2. A calendar that blocks focus time.\n"
+                              "3. A browser extension that hides feeds.\n!Save this for later.\n",
+    "_old_youtube": "# template: joke\nMy Wi-Fi went down for five minutes.\nSo I had to talk to my family.\n"
+                            "[pause 0.7]\n!They seem like nice people.\n",
+    "_old_hub": "# template: joke\nMy Wi-Fi went down for five minutes.\nSo I had to talk to my family.\n"
+                    "[pause 0.7]\n!They seem like nice people.\n",
+}
+
+
+def video_frames(repo, spec, out_png):
+    """Render a real video with crew.py and tile four of its frames into one image (needs FFmpeg)."""
+    import shutil
+    import subprocess
+    import tempfile
+    if repo not in VIDEO_BOARDS or not shutil.which("ffmpeg"):
+        return False
+    tmp = tempfile.mkdtemp()
+    board = os.path.join(tmp, "board.txt")
+    with open(board, "w", encoding="utf-8") as fh:
+        fh.write(VIDEO_BOARDS[repo])
+    mp4 = os.path.join(tmp, "v.mp4")
+    crew_py = os.path.join(ROOT, "creator-crew-video", "skills", "crew-video", "video.py")
+    env = dict(os.environ)
+    subprocess.run([sys.executable, crew_py, "make", board, "--out", mp4, "--voice", "none",
+                    "--color", spec["accent"], "--handle", "@yourhandle", "--json"], check=True, capture_output=True, env=env)
+    mp4 = mp4 if os.path.exists(mp4) else mp4.replace(".mp4", "-short.mp4")
+    info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_format", mp4],
+                                     capture_output=True, text=True).stdout)
+    dur = float(info["format"]["duration"])
+    scenes = json.loads(subprocess.run([sys.executable, crew_py, "make", board, "--out", mp4, "--voice", "none",
+                                        "--color", spec["accent"], "--handle", "@yourhandle", "--json"],
+                                       capture_output=True, text=True, env=env).stdout)["sentences"]
+    picks = [sc["start"] + (sc["end"] - sc["start"]) * 0.7 for sc in scenes]
+    if len(picks) > 4:
+        picks = [picks[0], picks[1], picks[len(picks) // 2 + 1], picks[-1]]
+    picks = [min(t, dur - 0.1) for t in picks[:4]]
+    frames = []
+    for i, t in enumerate(picks):
+        f = os.path.join(tmp, f"f{i}.png")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", mp4, "-frames:v", "1",
+                        "-vf", "scale=300:-1", f], check=True)
+        frames.append(f)
+    inputs = sum((["-i", f] for f in frames), [])
+    n = len(frames)
+    layout = "|".join(f"{i * 316}_0" for i in range(n))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + inputs + [
+        "-filter_complex", "".join(f"[{i}:v]format=rgba,pad=316:533:8:0:color=black@0[p{i}];" for i in range(n))
+        + "".join(f"[p{i}]" for i in range(n)) + f"xstack=inputs={n}:layout={layout}", out_png], check=True)
+    shutil.rmtree(tmp, ignore_errors=True)
+    return True
+
+
 def main():
     for repo, spec in PACKS.items():
         out = os.path.join(ROOT, repo, "assets")
@@ -554,9 +717,12 @@ def main():
             continue
         os.makedirs(out, exist_ok=True)
         for name, fn in (("hero", hero), ("demo", demo), ("steps", steps), ("crew", crew), ("polish", polish)):
+            if name in spec.get("skip", []):
+                continue
             with open(os.path.join(out, f"{name}.svg"), "w", encoding="utf-8") as fh:
                 fh.write(fn(spec))
-        print(f"wrote {repo}/assets: hero, demo, steps, crew, polish")
+        made = video_frames(repo, spec, os.path.join(out, "video-frames.png"))
+        print(f"wrote {repo}/assets: hero, demo, steps, crew, polish" + (", video-frames" if made else ""))
 
 
 if __name__ == "__main__":

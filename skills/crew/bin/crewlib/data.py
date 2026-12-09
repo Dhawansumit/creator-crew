@@ -43,7 +43,7 @@ link:
 handle_instagram:
 handle_linkedin:
 handle_youtube:
-brand_color: #6d4aff
+brand_color:
 brand_font:
 
 ## How I sound
@@ -581,4 +581,33 @@ def cmd_calendar(args):
     print(f"CALENDAR  {len(entries)} posts -> {dest}")
     print(f"  timezone: {tz or 'floating (your device time)'}")
     print("  open the file to add it to Apple Calendar, Outlook, or Google Calendar (Settings > Import).")
+    return 0
+
+
+# ------------------------------------------------------------- storyboards
+
+def cmd_storyboard(args):
+    """Save an approved script where Creator Crew Video looks for it."""
+    folder = os.path.join(common.ensure_home(), "storyboards")
+    os.makedirs(folder, exist_ok=True)
+    latest = os.path.join(folder, "latest.txt")
+    if args.action == "save":
+        text = common.read_input(args.file)
+        first = next((l for l in text.splitlines() if l.strip() and not l.startswith("#")), "script")
+        slug = re.sub(r"[^a-z0-9]+", "-", first.lower()).strip("-")[:40] or "script"
+        dated = os.path.join(folder, f"{dt.date.today().isoformat()}-{slug}.txt")
+        for path in (dated, latest):
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(text if text.endswith("\n") else text + "\n")
+        print(f"saved storyboard: {dated}")
+        print("Creator Crew Video will use it for the next \"make the video\".")
+        return 0
+    if args.action == "path":
+        print(latest)
+        return 0
+    files = sorted(f for f in os.listdir(folder) if f.endswith(".txt") and f != "latest.txt")
+    for f in files[-args.last:]:
+        print(f)
+    if not files:
+        print("No storyboards saved yet.")
     return 0

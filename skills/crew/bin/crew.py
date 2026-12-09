@@ -17,6 +17,7 @@ Everything stays on your machine.
   report     one report across every platform you have stats for
   calendar   turn a plan into a calendar file (.ics)
   log        record what you shipped / list it
+  storyboard save an approved script for Creator Crew Video
   cuts       edit list from a transcript (dead air, filler, retakes)
   chapters   YouTube chapters from a transcript, validated
   shorts     find the Shorts hiding inside a long video's transcript
@@ -153,6 +154,12 @@ def build():
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=data.cmd_log)
 
+    s = sub.add_parser("storyboard", help="save an approved script for Creator Crew Video")
+    s.add_argument("action", nargs="?", default="list", choices=["save", "list", "path"])
+    s.add_argument("file", nargs="?", default="-")
+    s.add_argument("--last", type=int, default=10)
+    s.set_defaults(fn=data.cmd_storyboard)
+
     s = sub.add_parser("cuts", help="edit list from a transcript")
     s.add_argument("file")
     s.add_argument("--floor", type=float, default=0.7, help="pauses longer than this many seconds")
@@ -181,6 +188,7 @@ def build():
     s.add_argument("--transcript", help="transcript to show what was said at each drop")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=media.cmd_retention)
+
     return p
 
 

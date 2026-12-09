@@ -41,7 +41,7 @@ Planned, written and checked by real tools, in your voice and your language. You
 
 Then add the platforms you use:
 
-<table><tr><td width="33%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-instagram"><img src="https://img.shields.io/badge/Instagram-12%20skills-dd2a7b?style=for-the-badge" alt="Instagram"></a><br><br>Reels, captions, carousels, Stories, DMs<br><br><code>/plugin install creator-crew-instagram@creator-crew</code></td><td width="33%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-linkedin"><img src="https://img.shields.io/badge/LinkedIn-11%20skills-0a66c2?style=for-the-badge" alt="LinkedIn"></a><br><br>Posts, PDF carousels, inbox, comments<br><br><code>/plugin install creator-crew-linkedin@creator-crew</code></td><td width="33%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-youtube"><img src="https://img.shields.io/badge/YouTube-11%20skills-ff0033?style=for-the-badge" alt="YouTube"></a><br><br>Scripts, titles, chapters, Shorts, retention<br><br><code>/plugin install creator-crew-youtube@creator-crew</code></td></tr></table>
+<table><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-instagram"><img src="https://img.shields.io/badge/Instagram-13%20skills-dd2a7b?style=for-the-badge" alt="Instagram"></a><br><br>Niche, Reels, captions, carousels, Stories, DMs<br><br><code>/plugin install creator-crew-instagram@creator-crew</code></td><td width="25%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-linkedin"><img src="https://img.shields.io/badge/LinkedIn-11%20skills-0a66c2?style=for-the-badge" alt="LinkedIn"></a><br><br>Posts, PDF carousels, inbox, comments<br><br><code>/plugin install creator-crew-linkedin@creator-crew</code></td><td width="25%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-youtube"><img src="https://img.shields.io/badge/YouTube-12%20skills-ff0033?style=for-the-badge" alt="YouTube"></a><br><br>Niche, scripts, titles, chapters, Shorts<br><br><code>/plugin install creator-crew-youtube@creator-crew</code></td><td width="25%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-video"><img src="https://img.shields.io/badge/Video-any%20script-ec4899?style=for-the-badge" alt="Video"></a><br><br>Finished videos with voice and captions, every format<br><br><code>/plugin install creator-crew-video@creator-crew</code></td></tr></table>
 
 Type **`/crew`** once to set up your profile. Every platform reads the same profile, so adding another one later takes no setup.
 
@@ -64,6 +64,12 @@ Type **`/crew`** once to set up your profile. Every platform reads the same prof
 | `/crew-report` | All your analytics in one view: which posts beat your own median, and the 3 changes to make next. |
 | `/crew` | Your profile, the polish pass, and which skill to use next. |
 
+## 🎬 Finished videos too
+
+Approve a script in any pack, then say *"make the video"*. **[Creator Crew Video](https://github.com/Dhawansumit/creator-crew-video)**
+renders it on your computer with a natural voice, captions that pop as you speak and every format at once
+(Reel, Short, YouTube, square, portrait). It also auto-edits your own recordings.
+
 ## 🗣️ Sounds like you, not like AI
 
 <p align="center"><img src="assets/polish.svg" width="100%" alt="Before and after: AI-sounding draft versus a human draft"></p>
@@ -78,6 +84,17 @@ Type **`/crew`** once to set up your profile. Every platform reads the same prof
 <tr><td width="33%" valign="top"><h3>🧠 One idea, every platform</h3>Native formats with a scored hook each. Never one text pasted three times.</td><td width="33%" valign="top"><h3>📅 One week, one calendar</h3>Sized to your hours, exported with reminders.</td><td width="33%" valign="top"><h3>📈 One honest report</h3>Every platform judged against your own median.</td></tr>
 <tr><td width="33%" valign="top"><h3>🗣️ Sounds like you</h3>Filler cut, hidden characters fixed, emoji and scripts kept.</td><td width="33%" valign="top"><h3>🌍 Any language, any timezone</h3>Nothing is hard-coded to one country.</td><td width="33%" valign="top"><h3>🔒 Your data stays local</h3>No logins, no API keys, nothing uploaded.</td></tr>
 </table>
+
+## 🖥️ Where it works
+
+| Where | Works? |
+|---|---|
+| **Claude Code** in the terminal, the Claude desktop app (Code tab), VS Code or JetBrains, on **Windows, Mac or Linux** | ✅ Everything, including your saved profile and **video making** (needs the free FFmpeg; the skill helps you install it) |
+| **Claude Code on the web** (claude.ai/code) | ⚠️ Add the plugin from your claude.ai plugin settings. Writing and checks work; your profile is not kept on your computer. Video making needs Claude Code on your own computer |
+| **Claude chat** in the browser or desktop app (upload skills as a ZIP) | ⚠️ Writing and checks work; your profile is not remembered between chats. Video making needs Claude Code on your own computer |
+| **Phone apps** | ❌ Not supported for setup |
+
+<sub>Windows: Claude Code runs natively; installing Git for Windows is recommended. Python 3.8+ is needed for the built-in checks.</sub>
 
 ## ❓ FAQ
 

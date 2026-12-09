@@ -16,7 +16,8 @@ with every version checked by the tools before you see it. Same story,
 different shape: a Reel is spoken in 30 seconds, a LinkedIn post is read in
 silence, a Short loops.
 
-Toolkit: `python3 ../crew/bin/crew.py <command>`.
+Toolkit: `python3 ../crew/bin/crew.py <command>` (the `crew` folder sits next to
+this one; on Windows, use `py` instead of `python3` if `python3` is not found).
 
 ## 1. Load the creator
 
@@ -104,6 +105,19 @@ On yes, log each version separately:
 ```bash
 python3 ../crew/bin/crew.py log add --platform instagram --format reel --skill crew-everywhere --hook "..." --first-line "..."
 ```
+
+## Want the finished videos?
+
+If the user wants the video file made for them, save the approved script as a
+storyboard (spoken lines only, one per line; `[screen]` lines become notes):
+
+```bash
+python3 ../crew/bin/crew.py storyboard save script.txt
+```
+
+Then say "make the video": the **Creator Crew Video** skill (`crew-video`)
+picks it up and renders it with voice and captions (short,square). If that skill is
+not installed, tell the user it is a separate free install.
 
 ## Never
 

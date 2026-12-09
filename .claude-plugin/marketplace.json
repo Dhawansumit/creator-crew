@@ -16,7 +16,7 @@
     },
     {
       "name": "creator-crew-instagram",
-      "description": "Twelve Claude skills plus the shared crew toolkit that run an Instagram account: scored Reel hooks and timed scripts, captions checked against the feed preview, carousels rendered to PNG, stories, a weekly plan exported to your calendar, profile scoring, comments, replies, DMs, repurposing, trend ranking and analytics reviews.",
+      "description": "Thirteen Claude skills plus the shared crew toolkit that run an Instagram account: niche finder, scored Reel hooks and timed scripts, captions checked against the feed preview, carousels rendered to PNG, Stories, a weekly plan exported to your calendar, profile scoring, comments, replies, DMs, repurposing, trend ranking and analytics reviews.",
       "source": {
         "source": "github",
         "repo": "Dhawansumit/creator-crew-instagram"
@@ -36,13 +36,23 @@
     },
     {
       "name": "creator-crew-youtube",
-      "description": "Eleven Claude skills plus the shared crew toolkit that run a YouTube channel: scripts with scored hooks and timing, title and thumbnail pairing checks, SEO descriptions, validated chapters, Shorts found inside long videos, edit lists, retention analysis, trend ranking, a weekly plan exported to your calendar, comment replies and channel reviews.",
+      "description": "Twelve Claude skills plus the shared crew toolkit that run a YouTube channel: niche finder, scripts with scored hooks and timing, title and thumbnail pairing, SEO descriptions, validated chapters, Shorts found inside long videos, edit lists, retention analysis, trend ranking, a weekly plan exported to your calendar, comment replies and channel reviews.",
       "source": {
         "source": "github",
         "repo": "Dhawansumit/creator-crew-youtube"
       },
       "category": "productivity",
       "homepage": "https://github.com/Dhawansumit/creator-crew-youtube"
+    },
+    {
+      "name": "creator-crew-video",
+      "description": "Creator Crew Video: any script in, finished video out. Natural voices in 9 languages, captions that pop word by word or appear as clean phrases, joke, tips, story, quote and explainer templates, Shorts, Reels, YouTube, square and portrait formats at once, plus auto-edit of your own recordings. Runs on your computer, no API keys.",
+      "source": {
+        "source": "github",
+        "repo": "Dhawansumit/creator-crew-video"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/Dhawansumit/creator-crew-video"
     }
   ]
 }

@@ -30,7 +30,7 @@ PACKS = {
     "creator-crew-instagram": {
         "title": "Creator Crew for Instagram: how the team works",
         "sub": "One idea in. Agents plan it, write it, check it. You approve. They engage, measure, and feed next week.",
-        "research": ("Trend scout", "outliers in your niche", "/insta-trends"),
+        "research": ("Niche + trends", "pick it, then track it", "/insta-niche"),
         "plan": ("Planner", "format, day and time", "/insta-plan"),
         "create_label": "CREATE",
         "create": [("Reel writer", "/insta-reel"), ("Caption", "/insta-caption"), ("Carousel", "/insta-carousel"),
@@ -56,7 +56,7 @@ PACKS = {
     "creator-crew-youtube": {
         "title": "Creator Crew for YouTube: how the team works",
         "sub": "One idea in. Agents plan it, script it, package it. You approve. They cut, chapter, measure, and feed next week.",
-        "research": ("Trend scout", "outliers by channel", "/youtube-trends"),
+        "research": ("Niche + trends", "pick it, then track it", "/youtube-niche"),
         "plan": ("Planner", "fits your hours", "/youtube-plan"),
         "create_label": "CREATE",
         "create": [("Scripter", "/youtube-script"), ("Packager", "/youtube-package"), ("SEO", "/youtube-seo"),

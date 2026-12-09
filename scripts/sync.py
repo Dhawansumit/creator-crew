@@ -14,8 +14,8 @@ import sys
 
 HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HUB)
-PLATFORMS = ["creator-crew-instagram", "creator-crew-linkedin", "creator-crew-youtube"]
-SHARED = [os.path.join("skills", "crew"), "tests", "LICENSE"]
+PLATFORMS = ["creator-crew-instagram", "creator-crew-linkedin", "creator-crew-youtube", "creator-crew-video"]
+SHARED = [os.path.join("skills", "crew"), "tests", "LICENSE", os.path.join(".github", "workflows", "tests.yml")]
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store")
 
 
@@ -27,7 +27,8 @@ def differs(a, b):
     cmp = filecmp.dircmp(a, b, ignore=["__pycache__", ".DS_Store"])
 
     def walk(c):
-        if c.left_only or c.right_only or c.diff_files or c.funny_files:
+        extra_ok = os.path.basename(a) == "tests"  # repos may add their own extra test files
+        if c.left_only or (c.right_only and not extra_ok) or c.diff_files or c.funny_files:
             return True
         return any(walk(s) for s in c.subdirs.values())
     return walk(cmp)
@@ -49,7 +50,10 @@ def main():
             if check:
                 print(f"DRIFT  {repo}/{rel}")
                 continue
-            if os.path.isdir(src):
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if os.path.isdir(src) and rel == "tests":
+                shutil.copytree(src, dst, ignore=IGNORE, dirs_exist_ok=True)
+            elif os.path.isdir(src):
                 shutil.rmtree(dst, ignore_errors=True)
                 shutil.copytree(src, dst, ignore=IGNORE)
             else:

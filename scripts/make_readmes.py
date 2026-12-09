@@ -15,11 +15,13 @@ OWNER = "Dhawansumit"
 PACKS = {
     "creator-crew-instagram": {
         "name": "Instagram", "color": "dd2a7b",
-        "prompts": ["write me a reel about how I cut my editing time in half",
+        "prompts": ["help me pick a niche for my Instagram",
+                    "write me a reel about how I cut my editing time in half",
                     "plan my Instagram week, I have 4 hours",
                     "turn this video transcript into 5 carousels",
                     "reply to the comments on my last post"],
         "skills": [
+            ("Plan", "insta-niche", "Not sure what to post about? Three to five niche options checked against real Reels, one recommendation, ten first ideas."),
             ("Plan", "insta-plan", "The week, sized to your hours, exported as a calendar file with reminders."),
             ("Plan", "insta-trends", "Top Reels in your niche, sorted by how much each beat that account's usual numbers."),
             ("Create", "insta-reel", "One idea into a Reel: three scored hooks, the spoken script, screen captions, a timed shot list."),
@@ -33,9 +35,9 @@ PACKS = {
             ("Engage", "insta-profile", "Grades your profile out of 100, then fixes the weakest parts first."),
             ("Measure", "insta-review", "Reads your Instagram export and shows what beat your own median, and why."),
         ],
-        "why": [("🎯", "Hooks scored before you film", "Pick the strongest opening from real scores, not gut feel."),
-                ("⏱️", "Scripts timed to your voice", "Every beat timed at your speaking pace, so it fits the Reel."),
-                ("🖼️", "Carousels as real images", "Approve the words, get 1080x1350 PNGs ready to upload."),
+        "why": [("🖼️", "Carousels as real images", "Approve the words, get 1080x1350 PNGs ready to upload."),
+                ("🎯", "Hooks scored before you film", "Pick the strongest opening from real scores, not gut feel."),
+                ("🧭", "Finds your niche", "Options checked against Reels that are outperforming right now."),
                 ("📅", "Your week in your calendar", "Plans export to a calendar file with reminders."),
                 ("📈", "Learns from your numbers", "Compares each post with your own median, not others' fame."),
                 ("🌍", "Any language", "Write in yours, or switch per post: \"this one in Spanish\".")],
@@ -68,11 +70,14 @@ PACKS = {
     },
     "creator-crew-youtube": {
         "name": "YouTube", "color": "ff0033",
-        "prompts": ["write the script for my video on growing a channel from zero",
+        "prompts": ["I want to start a YouTube channel, help me pick a niche",
+                    "write a Short about my Wi-Fi going down and talking to my family",
+                    "write the script for my video on growing a channel from zero",
                     "give me 5 title and thumbnail pairs for this video",
                     "find the Shorts hiding in this transcript",
                     "why are people leaving my video at minute 3?"],
         "skills": [
+            ("Plan", "youtube-niche", "Not sure what your channel should be? Niche options checked against real outlier videos, one pick, ten first ideas."),
             ("Plan", "youtube-plan", "A week that fits your hours: one main video, a lighter piece, Shorts cut from the main one."),
             ("Plan", "youtube-trends", "Outlier videos in your niche, ranked against each channel's own median."),
             ("Create", "youtube-script", "One idea into a script: scored hooks, a cold open, re-hooks, timed to your pace."),
@@ -86,10 +91,10 @@ PACKS = {
             ("Measure", "youtube-review", "Reads your Studio export and ends with the one fix that matters most."),
         ],
         "why": [("🎬", "Shorts found for you", "Self-contained clips spotted in your long videos, with timecodes."),
-                ("🏷️", "Titles that pair", "Title and thumbnail checked as one unit, including the phone view."),
-                ("📑", "Chapters that work", "Validated against YouTube's rules before you paste them."),
+                ("🧭", "Finds your niche", "Channel ideas checked against videos that beat their channel's usual."),
                 ("✂️", "Edit list in seconds", "Dead air, filler and retakes from your transcript, timecoded."),
                 ("📉", "Retention explained", "Where viewers left, and what you were saying at that moment."),
+                ("🏷️", "Titles that pair", "Title and thumbnail checked as one unit, including the phone view."),
                 ("🌍", "Any language", "Script in yours, or switch per video.")],
     },
 }
@@ -135,6 +140,16 @@ and asks for 2 or 3 of your own posts so it learns how you sound.
 
 </details>"""
 
+WHERE = """| Where | Works? |
+|---|---|
+| **Claude Code** in the terminal, the Claude desktop app (Code tab), VS Code or JetBrains, on **Windows, Mac or Linux** | ✅ Everything, including your saved profile{video_full} |
+| **Claude Code on the web** (claude.ai/code) | ⚠️ Add the plugin from your claude.ai plugin settings. Writing and checks work; your profile is not kept on your computer{video_web} |
+| **Claude chat** in the browser or desktop app (upload skills as a ZIP) | ⚠️ Writing and checks work; your profile is not remembered between chats{video_web} |
+| **Phone apps** | ❌ Not supported for setup |
+
+<sub>Windows: Claude Code runs natively; installing Git for Windows is recommended. Python 3.8+ is needed for the built-in checks.</sub>"""
+
+
 FAQ = """<details>
 <summary><b>Does it post for me?</b></summary>
 
@@ -172,6 +187,27 @@ def prompt_block(prompts):
     return "\n>\n".join(f'> *"{x}"*' for x in prompts)
 
 
+def video_full(p):
+    return " and **video making** (needs the free FFmpeg; the skill helps you install it)" if p.get("video") else ""
+
+
+def video_web(p):
+    return ". Video making needs Claude Code on your own computer" if p.get("video") else ""
+
+
+def video_section(p):
+    kind = {"Instagram": "Reel", "YouTube": "Short or video"}.get(p["name"])
+    if not kind:
+        return ""
+    return f"""## 🎬 Want the finished {kind}?
+
+Approve a script here, then say *"make the video"*. **[Creator Crew Video](https://github.com/{OWNER}/creator-crew-video)**,
+a separate free skill, picks the script up and renders it on your computer: natural voice, captions that pop as
+you speak, background, thumbnail, every format at once.
+
+"""
+
+
 def render(repo, p):
     by_group = {}
     for g, n, d in p["skills"]:
@@ -204,7 +240,7 @@ In your voice. In your language. You approve everything, you post.</b></p>
 
 {prompt_block(p['prompts'])}
 
-## 🧑‍🤝‍🧑 Meet your crew
+{video_section(p)}## 🧑‍🤝‍🧑 Meet your crew
 
 <p align="center"><img src="assets/crew.svg" width="100%" alt="The skills, grouped by job"></p>
 
@@ -236,6 +272,10 @@ Every draft goes through **polish** and **check** before you see it:
 
 {why_table(p['why'])}
 
+## 🖥️ Where it works
+
+{WHERE.format(video_full=video_full(p), video_web=video_web(p))}
+
 ## 🔒 Your data stays yours
 
 Everything the crew remembers lives in `~/.claude/creator/` on **your** machine: your profile, what you approved,
@@ -247,7 +287,7 @@ your plan and your stats. Nothing is uploaded. No social media login is ever nee
 
 ## 🛠️ Under the hood
 
-The skills call `crew.py`, one toolkit with 17 commands on plain Python. Run `python3 skills/crew/bin/crew.py -h`
+The skills call `crew.py`, one toolkit with 18 commands on plain Python. Run `python3 skills/crew/bin/crew.py -h`
 to see them, and `python3 -m unittest discover tests` to run the test suite.
 
 ## 📺 Tutorials
@@ -268,10 +308,11 @@ HUB_SKILLS = [("crew-everywhere", "One idea into a Reel, a LinkedIn post and a Y
 
 def render_hub():
     rows = "\n".join(f"| `/{n}` | {d} |" for n, d in HUB_SKILLS)
-    plat = [("creator-crew-instagram", "Instagram", "dd2a7b", "12 skills", "Reels, captions, carousels, Stories, DMs"),
+    plat = [("creator-crew-instagram", "Instagram", "dd2a7b", "13 skills", "Niche, Reels, captions, carousels, Stories, DMs"),
             ("creator-crew-linkedin", "LinkedIn", "0a66c2", "11 skills", "Posts, PDF carousels, inbox, comments"),
-            ("creator-crew-youtube", "YouTube", "ff0033", "11 skills", "Scripts, titles, chapters, Shorts, retention")]
-    cards = "".join(f'<td width="33%" align="center" valign="top"><a href="https://github.com/{OWNER}/{r}">'
+            ("creator-crew-youtube", "YouTube", "ff0033", "12 skills", "Niche, scripts, titles, chapters, Shorts"),
+            ("creator-crew-video", "Video", "ec4899", "any script", "Finished videos with voice and captions, every format")]
+    cards = "".join(f'<td width="25%" align="center" valign="top"><a href="https://github.com/{OWNER}/{r}">'
                     f'<img src="https://img.shields.io/badge/{n}-{c.replace(" ", "%20")}-{col}?style=for-the-badge" alt="{n}"></a>'
                     f"<br><br>{d}<br><br><code>/plugin install {r}@creator-crew</code></td>"
                     for r, n, col, c, d in plat)
@@ -330,6 +371,12 @@ Type **`/crew`** once to set up your profile. Every platform reads the same prof
 |---|---|
 {rows}
 
+## 🎬 Finished videos too
+
+Approve a script in any pack, then say *"make the video"*. **[Creator Crew Video](https://github.com/{OWNER}/creator-crew-video)**
+renders it on your computer with a natural voice, captions that pop as you speak and every format at once
+(Reel, Short, YouTube, square, portrait). It also auto-edits your own recordings.
+
 ## 🗣️ Sounds like you, not like AI
 
 <p align="center"><img src="assets/polish.svg" width="100%" alt="Before and after: AI-sounding draft versus a human draft"></p>
@@ -341,6 +388,10 @@ Type **`/crew`** once to set up your profile. Every platform reads the same prof
 ## 💡 Why creators pick Creator Crew
 
 {why}
+
+## 🖥️ Where it works
+
+{WHERE.format(video_full=video_full({"video": True}), video_web=video_web({"video": True}))}
 
 ## ❓ FAQ
 
@@ -367,6 +418,145 @@ Video walkthroughs are coming soon and will be linked here.
 """
 
 
+def render_video():
+    repo = "creator-crew-video"
+    where = WHERE.format(video_full=video_full({"video": True}), video_web=video_web({"video": True}))
+    why = why_table([("🗣️", "Voices that sound human", "54 natural voices in 9 languages, calm by default, free and offline."),
+                     ("💬", "Captions that pop", "Each word lights up as it is spoken, or clean phrase captions."),
+                     ("📐", "Every format at once", "Short, Reel, YouTube, square and portrait from one script."),
+                     ("🧩", "Works with any script", "From a crew skill, pasted text, a file or a one-line idea."),
+                     ("✂️", "Auto-edits your recording", "Pauses, filler and retakes cut, captions burned in."),
+                     ("🔒", "Runs on your computer", "No API keys, nothing uploaded, Windows, Mac and Linux.")])
+    faq = """<details>
+<summary><b>Does it upload for me?</b></summary>
+
+No. You get the files and upload them yourself.
+</details>
+
+<details>
+<summary><b>What do I need installed?</b></summary>
+
+The free FFmpeg (one command; the skill shows you the right one for your computer) and, for the natural voice,
+a one-time `video.py setup` of about 400 MB. Without the voice you can still make captions-only videos.
+</details>
+
+<details>
+<summary><b>Which languages can it speak?</b></summary>
+
+English (US and UK), Hindi, Spanish, French, Italian, Portuguese, Japanese and Chinese. Captions work in any language.
+</details>
+
+<details>
+<summary><b>A word sounds wrong. Can I fix it?</b></summary>
+
+Yes. Add it under `## Pronunciation` in your Creator Crew profile (`SaaS = sass`), or put `# say: SaaS = sass`
+in the storyboard. The captions keep the real spelling.
+</details>
+
+<details>
+<summary><b>Can I use my own music, photos or clips?</b></summary>
+
+Yes: `background:` takes an image or a video clip, and `music:` takes your own track, mixed under the voice.
+</details>"""
+    return f"""<p align="center">
+  <img src="assets/hero.svg" width="100%" alt="Creator Crew Video: any script in, a finished video out">
+</p>
+
+{badges('ec4899')}
+<p align="center"><b>Give it any script. Get a finished video with a natural voice, captions that pop as you speak,
+and every format you need. Made on your own computer.</b></p>
+
+<br>
+
+## ✨ See it work
+
+<p align="center"><img src="assets/demo.svg" width="100%" alt="Making a video from an approved script"></p>
+
+<p align="center"><img src="assets/video-frames.png" width="100%" alt="Frames from a video made by Creator Crew Video"></p>
+
+<p align="center"><sub>Real frames from a video rendered by this repo.</sub></p>
+
+## 🚀 Make your first video
+
+<p align="center"><img src="assets/steps.svg" width="100%" alt="Install, pick a voice, give a script, get the video"></p>
+
+```
+/plugin marketplace add {OWNER}/{repo}
+```
+
+```
+/plugin install {repo}@{repo}
+```
+
+Then just ask:
+
+{prompt_block(["turn this joke into a Short: my Wi-Fi went down, so I had to talk to my family",
+               "make a video from this script, as a Reel and a square post: ...",
+               "let me hear three voices and pick one",
+               "edit my recording: cut the pauses and add captions"])}
+
+The first time, the skill checks your computer, helps you install the free FFmpeg if needed, and offers the
+natural voice (one-time setup).
+
+## 🧑‍🤝‍🧑 What it can make
+
+<p align="center"><img src="assets/crew.svg" width="100%" alt="Script sources, templates, formats, voices and captions"></p>
+
+<details>
+<summary><b>The storyboard format (the skill writes it for you)</b></summary>
+
+```
+# template: joke              joke | tips | story | quote | explainer
+# size: short,square          short | wide | square | portrait
+# captions: word              word | phrase | none
+# background: gradient        gradient | #hex | photo.jpg | clip.mp4
+# music: my-track.mp3         your own track
+# say: SaaS = sass         pronunciation fix
+My Wi-Fi went down for five minutes.
+So I had to talk to my family.
+[pause 0.7]
+!They seem like nice people.
+```
+
+`!` marks the punchline, `## ` starts a section title, `1.` lines become numbered tips. A plain script with no
+settings works too: each sentence becomes a scene.
+</details>
+
+## 🤝 Works with the other Creator Crew packs
+
+Write and approve a script in the Instagram or YouTube pack, then say *"make the video"*. The script is saved
+for you and picked up here automatically. Your voice choice, pronunciations, brand colour and handle come from
+the same shared profile.
+
+## 💡 Why creators pick it
+
+{why}
+
+## 🖥️ Where it works
+
+{where}
+
+## ❓ FAQ
+
+{faq}
+
+## 🛠️ Under the hood
+
+`skills/crew-video/video.py` with `doctor`, `setup`, `voices`, `sample`, `make` and `edit`. Plain Python plus
+FFmpeg; the voice is the open Kokoro model through the light ONNX runtime, installed in its own folder.
+Run `python3 -m unittest discover tests` for the test suite.
+
+## 📺 Tutorials
+
+Video walkthroughs are coming soon and will be linked here.
+
+<br>
+
+<p align="center"><sub>You are responsible for the content you create and publish, including rights to any music,
+footage or text you use. MIT licensed. See <a href="LICENSE">LICENSE</a>.</sub></p>
+"""
+
+
 def main():
     for repo, spec in PACKS.items():
         path = os.path.join(ROOT, repo)
@@ -377,6 +567,11 @@ def main():
     with open(os.path.join(HUB, "README.md"), "w", encoding="utf-8") as fh:
         fh.write(render_hub())
     print("wrote creator-crew/README.md")
+    vpath = os.path.join(ROOT, "creator-crew-video")
+    if os.path.isdir(vpath):
+        with open(os.path.join(vpath, "README.md"), "w", encoding="utf-8") as fh:
+            fh.write(render_video())
+        print("wrote creator-crew-video/README.md")
 
 
 if __name__ == "__main__":

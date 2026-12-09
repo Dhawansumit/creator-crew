@@ -12,12 +12,13 @@ CREW = os.path.join(os.path.dirname(HERE), "skills", "crew", "bin", "crew.py")
 FIX = os.path.join(HERE, "fixtures")
 sys.path.insert(0, os.path.dirname(CREW))
 
-from crewlib import data, textkit, writing  # noqa: E402
+from crewlib import data, media, textkit, writing  # noqa: E402
 
 
 def run(*args, home=None):
-    env = dict(os.environ, CREATOR_CREW_HOME=home or tempfile.mkdtemp())
-    proc = subprocess.run([sys.executable, CREW, *args], capture_output=True, text=True, env=env)
+    env = dict(os.environ, CREATOR_CREW_HOME=home or tempfile.mkdtemp(), PYTHONIOENCODING="utf-8")
+    proc = subprocess.run([sys.executable, CREW, *args], capture_output=True, text=True, env=env,
+                          encoding="utf-8", errors="replace")
     return proc.returncode, proc.stdout + proc.stderr
 
 
@@ -171,7 +172,7 @@ class RegressionTests(unittest.TestCase):
 
     def test_chapter_validation(self):
         tmp = os.path.join(tempfile.mkdtemp(), "c.txt")
-        with open(tmp, "w") as fh:
+        with open(tmp, "w", encoding="utf-8") as fh:
             fh.write("00:00 Intro\n00:51 Middle\n00:55 Too close\n02:51 End\n")
         code, out = run("chapters", tmp, "--validate")
         self.assertEqual(code, 1)
@@ -189,6 +190,19 @@ class RegressionTests(unittest.TestCase):
         code, out = run("shorts", os.path.join(FIX, "talk.srt"), "--count", "3")
         firsts = [l for l in out.splitlines() if "opens with" in l]
         self.assertEqual(len(firsts), len(set(firsts)))
+
+
+class StoryboardTests(unittest.TestCase):
+    def test_save_and_latest(self):
+        home = tempfile.mkdtemp()
+        src = os.path.join(home, "s.txt")
+        with open(src, "w", encoding="utf-8") as fh:
+            fh.write("# template: joke\nMy Wi-Fi went down.\n")
+        code, out = run("storyboard", "save", src, home=home)
+        self.assertEqual(code, 0, out)
+        with open(os.path.join(home, "storyboards", "latest.txt"), encoding="utf-8") as fh:
+            self.assertIn("My Wi-Fi went down.", fh.read())
+        self.assertIn("my-wi-fi-went-down", run("storyboard", home=home)[1])
 
 
 if __name__ == "__main__":
