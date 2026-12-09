@@ -41,7 +41,7 @@ Planned, written and checked by real tools, in your voice and your language. You
 
 Then add the platforms you use:
 
-<table><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-instagram"><img src="https://img.shields.io/badge/Instagram-13%20skills-dd2a7b?style=for-the-badge" alt="Instagram"></a><br><br>Niche, Reels, captions, carousels, Stories, DMs<br><br><code>/plugin install creator-crew-instagram@creator-crew</code></td><td width="25%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-linkedin"><img src="https://img.shields.io/badge/LinkedIn-11%20skills-0a66c2?style=for-the-badge" alt="LinkedIn"></a><br><br>Posts, PDF carousels, inbox, comments<br><br><code>/plugin install creator-crew-linkedin@creator-crew</code></td><td width="25%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-youtube"><img src="https://img.shields.io/badge/YouTube-12%20skills-ff0033?style=for-the-badge" alt="YouTube"></a><br><br>Niche, scripts, titles, chapters, Shorts<br><br><code>/plugin install creator-crew-youtube@creator-crew</code></td><td width="25%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-video"><img src="https://img.shields.io/badge/Video-any%20script-ec4899?style=for-the-badge" alt="Video"></a><br><br>Finished videos with voice and captions, every format<br><br><code>/plugin install creator-crew-video@creator-crew</code></td></tr></table>
+<table><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-instagram"><img src="https://img.shields.io/badge/Instagram-13%20skills-dd2a7b?style=for-the-badge" alt="Instagram"></a><br><br>Niche, Reels, captions, carousels, Stories, DMs<br><br><code>/plugin install creator-crew-instagram@creator-crew</code></td><td width="25%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-linkedin"><img src="https://img.shields.io/badge/LinkedIn-11%20skills-0a66c2?style=for-the-badge" alt="LinkedIn"></a><br><br>Posts, PDF carousels, inbox, comments<br><br><code>/plugin install creator-crew-linkedin@creator-crew</code></td><td width="25%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-youtube"><img src="https://img.shields.io/badge/YouTube-12%20skills-ff0033?style=for-the-badge" alt="YouTube"></a><br><br>Niche, scripts, titles, chapters, Shorts<br><br><code>/plugin install creator-crew-youtube@creator-crew</code></td><td width="25%" align="center" valign="top"><a href="https://github.com/Dhawansumit/creator-crew-video"><img src="https://img.shields.io/badge/Video-finishing-ec4899?style=for-the-badge" alt="Video"></a><br><br>Edit recordings, join AI clips, captions, every format<br><br><code>/plugin install creator-crew-video@creator-crew</code></td></tr></table>
 
 Type **`/crew`** once to set up your profile. Every platform reads the same profile, so adding another one later takes no setup.
 
@@ -64,11 +64,11 @@ Type **`/crew`** once to set up your profile. Every platform reads the same prof
 | `/crew-report` | All your analytics in one view: which posts beat your own median, and the 3 changes to make next. |
 | `/crew` | Your profile, the polish pass, and which skill to use next. |
 
-## 🎬 Finished videos too
+## 🎬 From script to cinematic video
 
-Approve a script in any pack, then say *"make the video"*. **[Creator Crew Video](https://github.com/Dhawansumit/creator-crew-video)**
-renders it on your computer with a natural voice, captions that pop as you speak and every format at once
-(Reel, Short, YouTube, square, portrait). It also auto-edits your own recordings.
+Every pack writes the script **and** a shot list with prompts for AI video tools (Higgsfield, Google Flow or Veo,
+Kling, Runway) plus voice-over text for ElevenLabs. **[Creator Crew Video](https://github.com/Dhawansumit/creator-crew-video)**
+then joins the clips with the voice-over and captions in every format, and edits your own recordings too.
 
 ## 🗣️ Sounds like you, not like AI
 

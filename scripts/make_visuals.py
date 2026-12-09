@@ -126,34 +126,33 @@ PACKS = {
     },
     "creator-crew-video": {
         "name": "Video", "title2": "Video", "grad": ("#7c3aed", "#ec4899", "#f59e0b"), "accent": "#ec4899", "icon": "play",
-        "tagline": "Any script in. A finished video out.",
-        "sub": "Natural voice, captions that pop as you speak, every format at once. Runs on your computer.",
-        "stats": [("54", "natural voices"), ("4", "formats"), ("0", "API keys")],
+        "tagline": "Edit, caption and finish your videos.",
+        "sub": "Cut your recording, join AI clips with a voice-over, add captions, every format at once. On your computer.",
+        "stats": [("6", "finishing tools"), ("4", "formats"), ("0", "API keys")],
         "mock": "formats",
         "skip": ["polish"],
-        "demo_lines": [("you", "make the video", None),
-                       ("crew", "found your approved script: joke, 3 scenes", None),
-                       ("head", "VOICE  af_heart at 0.88 (your pick)   CAPTIONS  word pop", None),
-                       ("ok", "short    1080x1920   8.5s   -13.8 LUFS   joke-short.mp4", "#22c55e"),
-                       ("ok", "square   1080x1080   8.5s   -13.8 LUFS   joke-square.mp4", "#22c55e"),
-                       ("dim", "thumbnail + captions file written, loudness checked", None)],
+        "demo_lines": [("you", "join my Higgsfield clips with this voice-over", None),
+                       ("crew", "found 6 clips (16:9) and voiceover.mp3 from ElevenLabs", None),
+                       ("head", "FIT  blur for 9:16    CROSSFADE  0.5s    CAPTIONS  word pop", None),
+                       ("ok", "short    1080x1920   24.0s   -14.0 LUFS   film-short.mp4", "#22c55e"),
+                       ("ok", "wide     1920x1080   24.0s   -14.0 LUFS   film-wide.mp4", "#22c55e"),
+                       ("dim", "captions file written, clip sound kept under the voice", None)],
         "ready": "VIDEO READY. Upload this, or change something?",
         "groups": [
-            ("SCRIPT FROM", [("crew skills", "approved script, picked up"), ("pasted text", "any script you have"),
-                             ("a quick idea", "joke, tip, story, quote"), ("your recording", "auto-edit it")]),
-            ("TEMPLATES", [("joke", "punchline pops"), ("tips", "numbered cards"), ("story", "captions low"),
-                           ("quote", "calm fade"), ("explainer", "section titles")]),
-            ("FORMATS", [("short", "1080x1920 Reels, Shorts"), ("wide", "1920x1080 YouTube"),
-                         ("square", "1080x1080 feed"), ("portrait", "1080x1350 feed")]),
-            ("VOICE + CAPTIONS", [("54 voices", "9 languages, free"), ("word pop", "lights up as spoken"),
-                                  ("phrase", "clean chunks"), ("pronunciation", "fix any word")]),
+            ("YOU BRING", [("your recording", "talking head, vlog"), ("AI clips", "Higgsfield, Flow, Veo"),
+                           ("a voice file", "ElevenLabs or yours"), ("a script", "read by a free voice")]),
+            ("TOOLS", [("edit", "cut pauses + retakes"), ("join", "clips into one film"), ("format", "every size at once"),
+                       ("captions", "word pop or phrase"), ("podcast", "waveform clip")]),
+            ("FORMATS", [("short", "Reels, Shorts"), ("wide", "YouTube"), ("square", "feed"), ("portrait", "feed 4:5")]),
+            ("SOUND", [("voice-over", "file or free voice"), ("levelled", "about -14 LUFS"), ("clip audio", "kept under voice"),
+                       ("your music", "ducked under voice")]),
         ],
-        "step3": "make the video",
+        "step3": "join these clips",
         "step4": "upload it",
         "steps_override": [("1", "Install", "one command", "/plugin install ..."),
-                           ("2", "Pick a voice", "hear 3, choose 1", "video.py sample"),
-                           ("3", "Give a script", "any source", "make the video"),
-                           ("4", "Get the video", "every format", "upload it")],
+                           ("2", "Bring footage", "recording or AI clips", "shots/  voiceover.mp3"),
+                           ("3", "Say what you want", "plain English", "join with my voice-over"),
+                           ("4", "Get every format", "Short, Reel, YouTube", "upload it")],
     },
     "creator-crew": {
         "name": "every platform", "grad": ("#6d4aff", "#dd2a7b", "#0a66c2"), "accent": "#6d4aff", "icon": "spark",
@@ -654,62 +653,6 @@ def polish(spec):
     return "\n".join(o)
 
 
-VIDEO_BOARDS = {
-    "creator-crew-video": "# template: joke\nMy Wi-Fi went down for five minutes.\nSo I had to talk to my family.\n"
-                          "[pause 0.7]\n!They seem like nice people.\n",
-    "_old_instagram": "# template: tips\n# background: gradient\n3 apps that save me an hour a day\n"
-                              "1. A notes app that turns voice into text.\n2. A calendar that blocks focus time.\n"
-                              "3. A browser extension that hides feeds.\n!Save this for later.\n",
-    "_old_youtube": "# template: joke\nMy Wi-Fi went down for five minutes.\nSo I had to talk to my family.\n"
-                            "[pause 0.7]\n!They seem like nice people.\n",
-    "_old_hub": "# template: joke\nMy Wi-Fi went down for five minutes.\nSo I had to talk to my family.\n"
-                    "[pause 0.7]\n!They seem like nice people.\n",
-}
-
-
-def video_frames(repo, spec, out_png):
-    """Render a real video with crew.py and tile four of its frames into one image (needs FFmpeg)."""
-    import shutil
-    import subprocess
-    import tempfile
-    if repo not in VIDEO_BOARDS or not shutil.which("ffmpeg"):
-        return False
-    tmp = tempfile.mkdtemp()
-    board = os.path.join(tmp, "board.txt")
-    with open(board, "w", encoding="utf-8") as fh:
-        fh.write(VIDEO_BOARDS[repo])
-    mp4 = os.path.join(tmp, "v.mp4")
-    crew_py = os.path.join(ROOT, "creator-crew-video", "skills", "crew-video", "video.py")
-    env = dict(os.environ)
-    subprocess.run([sys.executable, crew_py, "make", board, "--out", mp4, "--voice", "none",
-                    "--color", spec["accent"], "--handle", "@yourhandle", "--json"], check=True, capture_output=True, env=env)
-    mp4 = mp4 if os.path.exists(mp4) else mp4.replace(".mp4", "-short.mp4")
-    info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_format", mp4],
-                                     capture_output=True, text=True).stdout)
-    dur = float(info["format"]["duration"])
-    scenes = json.loads(subprocess.run([sys.executable, crew_py, "make", board, "--out", mp4, "--voice", "none",
-                                        "--color", spec["accent"], "--handle", "@yourhandle", "--json"],
-                                       capture_output=True, text=True, env=env).stdout)["sentences"]
-    picks = [sc["start"] + (sc["end"] - sc["start"]) * 0.7 for sc in scenes]
-    if len(picks) > 4:
-        picks = [picks[0], picks[1], picks[len(picks) // 2 + 1], picks[-1]]
-    picks = [min(t, dur - 0.1) for t in picks[:4]]
-    frames = []
-    for i, t in enumerate(picks):
-        f = os.path.join(tmp, f"f{i}.png")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", mp4, "-frames:v", "1",
-                        "-vf", "scale=300:-1", f], check=True)
-        frames.append(f)
-    inputs = sum((["-i", f] for f in frames), [])
-    n = len(frames)
-    layout = "|".join(f"{i * 316}_0" for i in range(n))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + inputs + [
-        "-filter_complex", "".join(f"[{i}:v]format=rgba,pad=316:533:8:0:color=black@0[p{i}];" for i in range(n))
-        + "".join(f"[p{i}]" for i in range(n)) + f"xstack=inputs={n}:layout={layout}", out_png], check=True)
-    shutil.rmtree(tmp, ignore_errors=True)
-    return True
-
-
 def main():
     for repo, spec in PACKS.items():
         out = os.path.join(ROOT, repo, "assets")
@@ -721,8 +664,8 @@ def main():
                 continue
             with open(os.path.join(out, f"{name}.svg"), "w", encoding="utf-8") as fh:
                 fh.write(fn(spec))
-        made = video_frames(repo, spec, os.path.join(out, "video-frames.png"))
-        print(f"wrote {repo}/assets: hero, demo, steps, crew, polish" + (", video-frames" if made else ""))
+        print(f"wrote {repo}/assets: " + ", ".join(n for n in ("hero", "demo", "steps", "crew", "polish")
+                                                   if n not in spec.get("skip", [])))
 
 
 if __name__ == "__main__":

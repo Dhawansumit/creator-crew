@@ -106,18 +106,25 @@ On yes, log each version separately:
 python3 ../crew/bin/crew.py log add --platform instagram --format reel --skill crew-everywhere --hook "..." --first-line "..."
 ```
 
-## Want the finished videos?
+## Want AI footage or the finished videos?
 
-If the user wants the video file made for them, save the approved script as a
-storyboard (spoken lines only, one per line; `[screen]` lines become notes):
+Offer two routes once the script is approved:
 
-```bash
-python3 ../crew/bin/crew.py storyboard save script.txt
-```
+**Cinematic AI footage** (Higgsfield, Google Flow or Veo, Kling, Runway, or similar):
+follow `../crew/data/shot-prompts.md`. Write one style block (look, light,
+character), then one shot prompt per spoken line (9:16 for Reels and Shorts, 16:9 for YouTube), and the voice-over
+text for ElevenLabs or another AI voice. If a video or voice tool is connected in
+this session, offer to send the prompts after the user approves the shot list and
+the cost; otherwise hand them over ready to paste. When the clips come back,
+**Creator Crew Video** joins them with the voice-over and captions:
+`python3 ../crew-video/video.py join shots/ --voice-file voiceover.mp3 --script script.txt --size short,wide`.
 
-Then say "make the video": the **Creator Crew Video** skill (`crew-video`)
-picks it up and renders it with voice and captions (short,square). If that skill is
-not installed, tell the user it is a separate free install.
+**Your own recording:** after filming, Creator Crew Video cuts the pauses and
+retakes and adds captions (`video.py edit`).
+
+For a simple captioned video with the built-in voice, save the script with
+`python3 ../crew/bin/crew.py storyboard save script.txt` and say "make the video".
+Creator Crew Video is a separate free install; if it is missing, say so.
 
 ## Never
 

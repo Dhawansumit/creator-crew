@@ -199,11 +199,12 @@ def video_section(p):
     kind = {"Instagram": "Reel", "YouTube": "Short or video"}.get(p["name"])
     if not kind:
         return ""
-    return f"""## 🎬 Want the finished {kind}?
+    return f"""## 🎬 Cinematic AI footage? Planned here.
 
-Approve a script here, then say *"make the video"*. **[Creator Crew Video](https://github.com/{OWNER}/creator-crew-video)**,
-a separate free skill, picks the script up and renders it on your computer: natural voice, captions that pop as
-you speak, background, thumbnail, every format at once.
+Approve a script, and the crew also writes a **shot list with prompts** for Higgsfield, Google Flow or Veo,
+Kling or Runway (same character and look in every shot) plus the **voice-over text** for ElevenLabs.
+Then **[Creator Crew Video](https://github.com/{OWNER}/creator-crew-video)**, a separate free skill, joins the clips
+with your voice-over and captions into a finished {kind}. It also edits your own recordings.
 
 """
 
@@ -311,7 +312,7 @@ def render_hub():
     plat = [("creator-crew-instagram", "Instagram", "dd2a7b", "13 skills", "Niche, Reels, captions, carousels, Stories, DMs"),
             ("creator-crew-linkedin", "LinkedIn", "0a66c2", "11 skills", "Posts, PDF carousels, inbox, comments"),
             ("creator-crew-youtube", "YouTube", "ff0033", "12 skills", "Niche, scripts, titles, chapters, Shorts"),
-            ("creator-crew-video", "Video", "ec4899", "any script", "Finished videos with voice and captions, every format")]
+            ("creator-crew-video", "Video", "ec4899", "finishing", "Edit recordings, join AI clips, captions, every format")]
     cards = "".join(f'<td width="25%" align="center" valign="top"><a href="https://github.com/{OWNER}/{r}">'
                     f'<img src="https://img.shields.io/badge/{n}-{c.replace(" ", "%20")}-{col}?style=for-the-badge" alt="{n}"></a>'
                     f"<br><br>{d}<br><br><code>/plugin install {r}@creator-crew</code></td>"
@@ -371,11 +372,11 @@ Type **`/crew`** once to set up your profile. Every platform reads the same prof
 |---|---|
 {rows}
 
-## 🎬 Finished videos too
+## 🎬 From script to cinematic video
 
-Approve a script in any pack, then say *"make the video"*. **[Creator Crew Video](https://github.com/{OWNER}/creator-crew-video)**
-renders it on your computer with a natural voice, captions that pop as you speak and every format at once
-(Reel, Short, YouTube, square, portrait). It also auto-edits your own recordings.
+Every pack writes the script **and** a shot list with prompts for AI video tools (Higgsfield, Google Flow or Veo,
+Kling, Runway) plus voice-over text for ElevenLabs. **[Creator Crew Video](https://github.com/{OWNER}/creator-crew-video)**
+then joins the clips with the voice-over and captions in every format, and edits your own recordings too.
 
 ## 🗣️ Sounds like you, not like AI
 
@@ -421,13 +422,21 @@ Video walkthroughs are coming soon and will be linked here.
 def render_video():
     repo = "creator-crew-video"
     where = WHERE.format(video_full=video_full({"video": True}), video_web=video_web({"video": True}))
-    why = why_table([("🗣️", "Voices that sound human", "54 natural voices in 9 languages, calm by default, free and offline."),
+    why = why_table([("✂️", "Clean edits in seconds", "Pauses, filler and retakes cut from your recording, sound levelled."),
+                     ("🎬", "AI clips into one film", "Higgsfield, Flow, Veo or Kling shots joined with crossfades."),
+                     ("🗣️", "Any voice-over", "Your ElevenLabs file, your own voice, or a free natural voice."),
                      ("💬", "Captions that pop", "Each word lights up as it is spoken, or clean phrase captions."),
-                     ("📐", "Every format at once", "Short, Reel, YouTube, square and portrait from one script."),
-                     ("🧩", "Works with any script", "From a crew skill, pasted text, a file or a one-line idea."),
-                     ("✂️", "Auto-edits your recording", "Pauses, filler and retakes cut, captions burned in."),
-                     ("🔒", "Runs on your computer", "No API keys, nothing uploaded, Windows, Mac and Linux.")])
+                     ("📐", "Every format at once", "Short, Reel, YouTube, square and portrait from one command."),
+                     ("🔒", "Runs on your computer", "Free, no API keys, nothing uploaded. Windows, Mac and Linux.")])
     faq = """<details>
+<summary><b>Does it create AI footage like Higgsfield or Google Flow?</b></summary>
+
+No, and it does not try to. Use those tools for the footage. The Creator Crew writing skills plan it for you
+(shot list, prompts that keep the same look and character, voice-over text), and this skill finishes it:
+joins the clips, adds the voice-over, captions and every format.
+</details>
+
+<details>
 <summary><b>Does it upload for me?</b></summary>
 
 No. You get the files and upload them yourself.
@@ -436,49 +445,33 @@ No. You get the files and upload them yourself.
 <details>
 <summary><b>What do I need installed?</b></summary>
 
-The free FFmpeg (one command; the skill shows you the right one for your computer) and, for the natural voice,
-a one-time `video.py setup` of about 400 MB. Without the voice you can still make captions-only videos.
+The free FFmpeg (one command; the skill shows the right one for your computer; on Mac it is `ffmpeg-full`).
+The natural voice is optional: only needed if you want a script read aloud (`video.py setup`, once, about 400 MB).
 </details>
 
 <details>
-<summary><b>Which languages can it speak?</b></summary>
+<summary><b>Can I use my own voice-over, music or footage?</b></summary>
 
-English (US and UK), Hindi, Spanish, French, Italian, Portuguese, Japanese and Chinese. Captions work in any language.
-</details>
-
-<details>
-<summary><b>A word sounds wrong. Can I fix it?</b></summary>
-
-Yes. Add it under `## Pronunciation` in your Creator Crew profile (`SaaS = sass`), or put `# say: SaaS = sass`
-in the storyboard. The captions keep the real spelling.
-</details>
-
-<details>
-<summary><b>Can I use my own music, photos or clips?</b></summary>
-
-Yes: `background:` takes an image or a video clip, and `music:` takes your own track, mixed under the voice.
+Yes. `--voice-file` takes any voice recording or ElevenLabs export, `--music` your own track, and `join` takes
+clips from any tool or camera.
 </details>"""
     return f"""<p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Creator Crew Video: any script in, a finished video out">
+  <img src="assets/hero.svg" width="100%" alt="Creator Crew Video: edit, caption and finish your videos">
 </p>
 
 {badges('ec4899')}
-<p align="center"><b>Give it any script. Get a finished video with a natural voice, captions that pop as you speak,
-and every format you need. Made on your own computer.</b></p>
+<p align="center"><b>Cut your recording. Join AI clips with a voice-over. Add captions. Get every format.<br>
+The finishing room for your videos, running on your own computer.</b></p>
 
 <br>
 
 ## ✨ See it work
 
-<p align="center"><img src="assets/demo.svg" width="100%" alt="Making a video from an approved script"></p>
+<p align="center"><img src="assets/demo.svg" width="100%" alt="Joining AI clips with a voice-over into finished videos"></p>
 
-<p align="center"><img src="assets/video-frames.png" width="100%" alt="Frames from a video made by Creator Crew Video"></p>
+## 🚀 Get started
 
-<p align="center"><sub>Real frames from a video rendered by this repo.</sub></p>
-
-## 🚀 Make your first video
-
-<p align="center"><img src="assets/steps.svg" width="100%" alt="Install, pick a voice, give a script, get the video"></p>
+<p align="center"><img src="assets/steps.svg" width="100%" alt="Install, bring footage, say what you want, get every format"></p>
 
 ```
 /plugin marketplace add {OWNER}/{repo}
@@ -490,43 +483,34 @@ and every format you need. Made on your own computer.</b></p>
 
 Then just ask:
 
-{prompt_block(["turn this joke into a Short: my Wi-Fi went down, so I had to talk to my family",
-               "make a video from this script, as a Reel and a square post: ...",
-               "let me hear three voices and pick one",
-               "edit my recording: cut the pauses and add captions"])}
+{prompt_block(["cut the pauses from my recording and add captions",
+               "join these Higgsfield clips with my ElevenLabs voice-over, as a Short and a YouTube video",
+               "make a vertical version of this video for Reels",
+               "make a podcast clip from 12:40 to 13:20 of my episode"])}
 
-The first time, the skill checks your computer, helps you install the free FFmpeg if needed, and offers the
-natural voice (one-time setup).
+The first time, the skill checks your computer and helps you install the free FFmpeg if needed.
 
-## 🧑‍🤝‍🧑 What it can make
+## 🧰 What it does
 
-<p align="center"><img src="assets/crew.svg" width="100%" alt="Script sources, templates, formats, voices and captions"></p>
+| Tool | What you get |
+|---|---|
+| **edit** | Your recording with pauses, "um"s and retakes cut, captions burned in, sound levelled, optional vertical crop |
+| **join** | Clips from any AI video tool or camera joined with crossfades, a voice-over, captions, music, every format |
+| **format** | Any video as a Short, Reel, YouTube video, square or portrait post, cropped or on a blurred fill |
+| **captions** | Word-by-word or phrase captions on any video, from its transcript |
+| **podcast** | A clip of your audio with a moving waveform, cover image, title and captions |
+| **make** | A quick captioned voice video from a script, when you have no footage |
 
-<details>
-<summary><b>The storyboard format (the skill writes it for you)</b></summary>
+<p align="center"><img src="assets/crew.svg" width="100%" alt="What you bring, the tools, formats and sound"></p>
 
-```
-# template: joke              joke | tips | story | quote | explainer
-# size: short,square          short | wide | square | portrait
-# captions: word              word | phrase | none
-# background: gradient        gradient | #hex | photo.jpg | clip.mp4
-# music: my-track.mp3         your own track
-# say: SaaS = sass         pronunciation fix
-My Wi-Fi went down for five minutes.
-So I had to talk to my family.
-[pause 0.7]
-!They seem like nice people.
-```
+## 🎬 Cinematic AI footage, start to finish
 
-`!` marks the punchline, `## ` starts a section title, `1.` lines become numbered tips. A plain script with no
-settings works too: each sentence becomes a scene.
-</details>
-
-## 🤝 Works with the other Creator Crew packs
-
-Write and approve a script in the Instagram or YouTube pack, then say *"make the video"*. The script is saved
-for you and picked up here automatically. Your voice choice, pronunciations, brand colour and handle come from
-the same shared profile.
+1. **Plan:** ask the Creator Crew Instagram or YouTube pack for a script. It also writes a **shot list with prompts**
+   for Higgsfield, Google Flow or Veo, Kling or Runway (same character and look in every shot) and the
+   **voice-over text** for ElevenLabs.
+2. **Generate:** create the clips and the voice in those tools (or through their Claude connectors, if you have them).
+3. **Finish:** say *"join these clips with my voice-over"*. Creator Crew Video stitches them into one film with
+   captions, your brand style and every format.
 
 ## 💡 Why creators pick it
 
@@ -542,9 +526,9 @@ the same shared profile.
 
 ## 🛠️ Under the hood
 
-`skills/crew-video/video.py` with `doctor`, `setup`, `voices`, `sample`, `make` and `edit`. Plain Python plus
-FFmpeg; the voice is the open Kokoro model through the light ONNX runtime, installed in its own folder.
-Run `python3 -m unittest discover tests` for the test suite.
+`skills/crew-video/video.py` with `doctor`, `setup`, `voices`, `sample`, `edit`, `join`, `format`, `captions` and
+`make`. Plain Python plus FFmpeg; the optional voice is the open Kokoro model through the light ONNX runtime,
+installed in its own folder. Run `python3 -m unittest discover tests` for the test suite.
 
 ## 📺 Tutorials
 
