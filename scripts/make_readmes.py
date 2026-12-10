@@ -121,7 +121,27 @@ def why_table(items):
     return "<table>\n" + "\n".join(rows) + "\n</table>"
 
 
-INSTALL = """```
+def shown(repo):
+    """How the Claude desktop app lists a plugin: its name in lowercase words."""
+    return repo.replace("-", " ").capitalize()
+
+
+def desktop_steps(owner, repo, last):
+    return f"""**🖥️ In the Claude desktop app**
+
+1. Copy this page's address: `https://github.com/{owner}/{repo}`
+2. In Claude, open **Plugins** → **Add** → **Add marketplace**
+3. Paste the address and click **Sync**
+4. {last}
+
+> Typing `/plugin` in a normal chat does not work. Use the Plugins screen, or the Code tab below.
+
+**⌨️ In Claude Code** (the terminal, or the Code tab in the desktop app)
+"""
+
+
+INSTALL = """{desktop}
+```
 /plugin marketplace add {owner}/{repo}
 ```
 
@@ -235,7 +255,7 @@ In your voice. In your language. You approve everything, you post.</b></p>
 
 <p align="center"><img src="assets/steps.svg" width="100%" alt="Install, set up once, ask, you post"></p>
 
-{INSTALL.format(owner=OWNER, repo=repo)}
+{INSTALL.format(owner=OWNER, repo=repo, desktop=desktop_steps(OWNER, repo, f"Click **Install** next to *{shown(repo)}*"))}
 
 **Then just ask.** No commands to memorise:
 
@@ -346,6 +366,7 @@ Planned, written and checked by real tools, in your voice and your language. You
 
 <p align="center"><img src="assets/steps.svg" width="100%" alt="Install, set up once, ask, you post"></p>
 
+{desktop_steps(OWNER, "creator-crew", "Every pack appears in the list. Click **Install** next to *Creator crew*, then next to each platform you use")}
 ```
 /plugin marketplace add {OWNER}/creator-crew
 ```
@@ -473,6 +494,7 @@ The finishing room for your videos, running on your own computer.</b></p>
 
 <p align="center"><img src="assets/steps.svg" width="100%" alt="Install, bring footage, say what you want, get every format"></p>
 
+{desktop_steps(OWNER, repo, f"Click **Install** next to *{shown(repo)}*")}
 ```
 /plugin marketplace add {OWNER}/{repo}
 ```

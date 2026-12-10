@@ -31,6 +31,17 @@ Planned, written and checked by real tools, in your voice and your language. You
 
 <p align="center"><img src="assets/steps.svg" width="100%" alt="Install, set up once, ask, you post"></p>
 
+**🖥️ In the Claude desktop app**
+
+1. Copy this page's address: `https://github.com/Dhawansumit/creator-crew`
+2. In Claude, open **Plugins** → **Add** → **Add marketplace**
+3. Paste the address and click **Sync**
+4. Every pack appears in the list. Click **Install** next to *Creator crew*, then next to each platform you use
+
+> Typing `/plugin` in a normal chat does not work. Use the Plugins screen, or the Code tab below.
+
+**⌨️ In Claude Code** (the terminal, or the Code tab in the desktop app)
+
 ```
 /plugin marketplace add Dhawansumit/creator-crew
 ```
